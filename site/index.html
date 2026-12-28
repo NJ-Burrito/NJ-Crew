@@ -6,7 +6,7 @@
 <title>NJ-Crew: run a crew of AI agents and check every “done”</title>
 <meta name="description" content="A free method for running several AI agents at once: 14 rules and one small Python checker. Any model, any framework, local models too.">
 <meta name="author" content="Nader Alzghoul">
-<meta name="theme-color" content="#0F5C63">
+<meta name="theme-color" content="#023D42">
 <link rel="canonical" href="https://nj-burrito.github.io/NJ-Crew/">
 <link rel="alternate" hreflang="en" href="https://nj-burrito.github.io/NJ-Crew/">
 <link rel="alternate" hreflang="ar" href="https://nj-burrito.github.io/NJ-Crew/ar/">
@@ -20,9 +20,9 @@
 <meta property="og:image" content="https://nj-burrito.github.io/NJ-Crew/social-card.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="A boat rows from left to right. One lead faces three workers. A gate stops the boat when its report is incomplete. Past the gate, a person decides.">
+<meta property="og:image:alt" content="A canal lock at dusk. A lead in a yellow coat and three rowers bring two crates to a gate. The keeper opens it only when every crate carries a light. Behind the gate, a person decides.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image:alt" content="A boat rows from left to right. One lead faces three workers. A gate stops the boat when its report is incomplete. Past the gate, a person decides.">
+<meta name="twitter:image:alt" content="A canal lock at dusk. A lead in a yellow coat and three rowers bring two crates to a gate. The keeper opens it only when every crate carries a light. Behind the gate, a person decides.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "NJ-Crew", "url": "https://nj-burrito.github.io/NJ-Crew/", "description": "A free method for running several AI agents at once: 14 rules and one small Python checker. Any model, any framework, local models too.", "inLanguage": "en", "codeRepository": "https://github.com/NJ-Burrito/NJ-Crew", "programmingLanguage": "Python", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "@id": "https://nj-burrito.github.io/#person", "name": "Nader Alzghoul"}}</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
@@ -41,28 +41,28 @@
 </header>
 <main id="main">
 <section class="hero">
-<div class="say"><h1><span>Run a crew of AI agents.</span> <span>Check every “done”.</span></h1>
-<div><p>NJ-Crew is a free method: 14 rules and one small checker. It works with any AI model, including the ones on your own machine.</p>
-<p class="act"><a class="go" href="#start">Start with one message</a><a class="plain" href="https://github.com/NJ-Burrito/NJ-Crew">See it on GitHub</a></p></div></div>
-<svg id="scene" role="img" aria-label="A boat rows from left to right. One lead faces three workers. A gate stops the boat when its report is incomplete. Past the gate, a person decides." direction="ltr"></svg>
+<div class="say"><h1><span>Check every</span> <span>“done”.</span></h1>
+<div><p>The free way to run a crew of AI agents.</p>
+<p class="act"><a class="go" href="#start">Start with one message</a></p></div></div>
+<div class="water"><div id="scene" role="img" aria-label="A canal lock at dusk. A lead in a yellow coat and three rowers bring two crates to a gate. The keeper opens it only when every crate carries a light. Behind the gate, a person decides."></div></div>
 <div class="river"><div class="play">
-<div class="spoil"><h2>Now you be the careless agent</h2><p>The crew hands in a report on two items. Spoil it and see what the gate says.</p>
-<fieldset><legend class="vh">Now you be the careless agent</legend><label><input type="checkbox" value="1"><span>Say “done”, show nothing</span></label><label><input type="checkbox" value="2"><span>Skip an item</span></label><label><input type="checkbox" value="4"><span>Rename an item</span></label><label><input type="checkbox" value="8"><span>Invent a verdict</span></label><label><input type="checkbox" value="16"><span>Leave out what was seen</span></label></fieldset></div>
-<div class="says"><p id="verdict" class="verdict" aria-live="polite">The gate is open</p>
+<div class="spoil"><h2>Be the careless agent.</h2><p>Spoil the report. The keeper will see it.</p>
+<fieldset><legend class="vh">Be the careless agent.</legend><label><input type="checkbox" value="1"><span>Say “done”, show nothing</span></label><label><input type="checkbox" value="2"><span>Skip an item</span></label><label><input type="checkbox" value="4"><span>Rename an item</span></label><label><input type="checkbox" value="8"><span>Invent a verdict</span></label><label><input type="checkbox" value="16"><span>Leave out what was seen</span></label></fieldset></div>
+<div class="says"><div class="judge"><p id="verdict" class="verdict" aria-live="polite">The gate is open</p><div class="face" id="face" aria-hidden="true"><img class="yes" src="art/yes.webp" alt="" width="541" height="343"><img class="no" src="art/no.webp" alt="" width="537" height="331"></div></div>
 <pre id="answer" dir="ltr" lang="en" tabindex="0">PASS</pre>
 <p class="note">These are the real answers of <code dir="ltr">crew_check.py</code>, saved for every combination. The gate checks that the report is complete and its evidence is there. Whether the evidence is right is the verifier’s job, then yours.</p></div>
 </div></div>
 </section>
 <section id="one" class="one"><div class="in">
-<h2>First, ask if you need a crew at all.</h2><p class="lead">One study compared crews with a single agent. Depending on the work, the crew did far better or far worse.</p>
+<h2>Do you need a crew at all?</h2><p class="lead">One study tested it. A crew can pull ahead, or drift backwards.</p>
 <dl class="bars">
-<div class="good"><dt>Work that splits into separate parts</dt><dd><i></i><b dir="ltr">+80.8%</b></dd></div>
-<div class="bad"><dt>Steps that depend on each other</dt><dd><i></i><b dir="ltr">−70.0%</b></dd></div>
+<div class="good"><dt>Work that splits into separate parts</dt><dd><i></i><span class="mini" aria-hidden="true"><img src="art/boat.webp" alt="" width="1474" height="290"><img class="a" src="art/r1.webp" alt="" width="360" height="376"><img class="b" src="art/r2.webp" alt="" width="381" height="367"><img class="c" src="art/r3.webp" alt="" width="346" height="376"><img class="f" src="art/boat.webp" alt="" width="1474" height="290"></span><b dir="ltr">+80.8%</b></dd></div>
+<div class="bad"><dt>Steps that depend on each other</dt><dd><i></i><span class="mini" aria-hidden="true"><img src="art/boat.webp" alt="" width="1474" height="290"><img class="a" src="art/r1.webp" alt="" width="360" height="376"><img class="b" src="art/r2.webp" alt="" width="381" height="367"><img class="c" src="art/r3.webp" alt="" width="346" height="376"><img class="f" src="art/boat.webp" alt="" width="1474" height="290"></span><b dir="ltr">−70.0%</b></dd></div>
 </dl>
 <p class="end">So rule 1 is: start with one agent.</p><p class="src">Best and worst results in <a href="https://arxiv.org/abs/2512.08296">Kim et al., 2025</a>: financial reasoning and step-by-step planning. By <a href="https://www.anthropic.com/engineering/multi-agent-research-system">one vendor’s count</a>, a crew also uses about 15 times the tokens of a chat.</p>
 </div></section>
-<section id="rules" class="rules"><div class="in">
-<h2>14 rules. Open one to see why it exists.</h2><p class="lead"><img src="logo/gate.svg" width="26" height="26" alt=""> The mark shows the rules the checker already covers, in full or in part. The rest you follow, or write as a check of your own.</p>
+<section id="rules" class="rules"><div class="in"><img class="keeper" src="art/no.webp" alt="" width="537" height="331" loading="lazy">
+<h2>14 rules, each from a real mistake.</h2><p class="lead"><img src="logo/gate.svg" width="26" height="26" alt=""> The mark shows the rules the checker already covers, in full or in part. The rest you follow, or write as a check of your own.</p>
 <ol>
 <li><details><summary><span>Start with one agent</span></summary><p>Once one agent is good at a job, adding more costs far more and gains little.</p></details></li>
 <li><details><summary><span>Name roles by what they do</span><img src="logo/gate.svg" width="26" height="26" alt="Tested by the checker" title="Tested by the checker"></summary><p>One day cost 6.6 times the day before, because most workers ran on the most expensive model.</p></details></li>
@@ -80,7 +80,7 @@
 <li><details><summary><span>Finish, and close everything</span></summary><p>Not knowing when to stop makes up 12.4% of failures in one study of agent teams.</p></details></li>
 </ol>
 </div></section>
-<section id="start" class="start"><div class="in">
+<section id="start" class="start"><div class="in"><div class="coat" aria-hidden="true"><img src="art/lead.webp" alt="" width="363" height="661" loading="lazy"><img class="w" src="art/arm.webp" alt="" width="333" height="285" loading="lazy"></div>
 <div><h2>Hand it to your agent.</h2><p class="lead">Paste this into the AI you already use. It needs to be able to read a web page or a folder.</p>
 <div class="prompt"><p id="prompt">Read AGENTS.md in <bdi>https://github.com/NJ-Burrito/NJ-Crew</bdi> and follow it as the lead. Ask me what the job is and what “done” means. Use one agent unless the work really splits.</p><button type="button" id="copy">Copy</button></div></div>
 <div><h3>Or try the checker yourself</h3><p>Python 3.9 or later. Nothing to install, and nothing leaves your machine.</p>

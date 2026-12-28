@@ -2,6 +2,7 @@
   const data = JSON.parse(document.getElementById('data').textContent);
   const svg = document.getElementById('scene');
   const scene = CrewScene(svg, data.labels);
+  window.sceneAt = (n) => { cancelAnimationFrame(raf); timers.forEach(clearTimeout); const S = [{ x: .35, gate: 0, stroke: .1, pass: null, crates: ['ok', 'empty'] }, { x: 1, gate: 0, stroke: .3, pass: false, crates: ['ok', 'empty'] }, { x: 1.1, gate: 1, stroke: .5, pass: true, crates: ['ok', 'ok'] }, { x: 2, gate: 1, stroke: 0, pass: true, crates: ['ok', 'ok'] }][n]; scene.draw({ ...S, time: 1.3 + n }); };
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const boxes = [...document.querySelectorAll('.spoil input')];
   const verdict = document.getElementById('verdict'), answer = document.getElementById('answer');
@@ -17,6 +18,7 @@
   function show() {
     verdict.textContent = passes() ? data.pass : data.fail;
     verdict.classList.toggle('shut', !passes());
+    document.getElementById('face').classList.toggle('shut', !passes());
     answer.textContent = data.answers[code()].join('\n');
   }
   function paint(time) {
@@ -54,7 +56,7 @@
   if (still.matches) boxes.forEach((b) => { b.checked = false; });
   else {
     boxes.forEach((b, i) => { b.checked = i === 0; });
-    verdict.textContent = '…'; answer.textContent = '';
+    verdict.textContent = '…'; answer.textContent = ''; document.getElementById('face').classList.add('shut');
     timers.push(setTimeout(function fix() {
       if (touched) return;
       if (!judged) { timers.push(setTimeout(fix, 300)); return; }
@@ -64,7 +66,7 @@
 
   let width = 0;
   function size() {
-    const w = svg.clientWidth;
+    const w = svg.clientWidth + svg.clientHeight * 1e4;
     if (w === width) return;
     width = w; scene.layout(w); still.matches ? settle() : paint(last / 1000);
   }

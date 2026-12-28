@@ -1,116 +1,73 @@
-/* The picture on the page and in the README banner: one boat, one gate, one person who decides.
-   Everything is a function of the state passed to draw(), so the banner can be captured frame by frame. */
+/* The canal lock: a crew rows its report to a gate. The keeper opens only when every crate carries a light (its evidence); past the gate, a person decides.
+   Printed parts on one stage of 1536 x 1024. Everything is a function of the state passed to draw(), so the banner can be captured frame by frame. */
 (function () {
-  const NS = 'http://www.w3.org/2000/svg';
-  const C = { white: '#F4FBFA', lead: '#FFC83D', shut: '#F0563A', you: '#8FE0CF', water: '#0A444B', wave: '#135F67', ink: '#0B2E33', post: '#C9E4E0' };
-  const H = 330, DECK = 226, SURFACE = 244;
+  const SIZE = {boat:[1474,290],lead:[363,661],arm:[333,285],lit:[310,426],empty:[308,402],gateL:[377,589],gateR:[371,515],lamp:[274,589],no:[537,331],yes:[541,343],you:[335,865],r1:[419,437],r2:[443,427],r3:[402,437],o1:[1294,184],o2:[1297,193],o3:[1291,179]};
+  const lerp = (a, b, t) => a + (b - a) * t, cl = (t) => Math.min(1, Math.max(0, t)), io = (t) => t * t * (3 - 2 * t);
+  const base = new URL('art/', document.currentScript.src).href;
 
-  function el(parent, tag, attrs, text) {
-    const n = document.createElementNS(NS, tag);
-    for (const k in attrs) n.setAttribute(k, attrs[k]);
-    if (text != null) n.textContent = text;
-    parent.appendChild(n);
-    return n;
-  }
+  window.CrewScene = function (root, labels) {
+    root.textContent = '';
+    const stage = document.createElement('div'); stage.className = 'lock'; root.appendChild(stage);
+    const add = (name, k, parent = stage, cls = '') => {
+      const n = document.createElement('img'), [w, h] = SIZE[name] || [1536, 1024];
+      n.src = `${base}${name}.webp`; n.alt = ''; n.draggable = false; n.className = `p ${cls || name}`; n.width = w; n.height = h; n.style.width = `${w * k}px`; n.style.height = `${h * k}px`; parent.appendChild(n); return n;
+    };
+    const box = (cls, parent = stage) => { const n = document.createElement('div'); n.className = `p ${cls}`; parent.appendChild(n); return n; };
+    const tag = (cls, text, parent) => { const n = box(`tag ${cls}`, parent); n.textContent = text; return n; };
+    const put = (n, x, y, r = 0, sx = 1, sy = sx) => { n.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg) scale(${sx.toFixed(4)},${sy.toFixed(4)})`; };
 
-  window.CrewScene = function (svg, labels) {
-    let W = 0, p = {};
-    const lerp = (a, b, t) => a + (b - a) * t;
+    add('lock', 1, stage, 'back');
+    const glints = [0, 1].map((i) => { const n = add('glints', 1, stage, `glint g${i}`); n.width = 1536; n.height = 374; n.style.height = '374px'; return n; });
+    const you = add('you', .29), youTag = tag('t-you', labels.you);
+    const L = add('gateL', .815), R = add('gateR', .85), lamp = add('lamp', .47), glow = box('glow');
+    const no = add('no', .62), yes = add('yes', .62), keepTag = tag('t-gate', labels.gate);
+    put(you, 1262, 372); put(youTag, 1240, 330); put(lamp, 1398, -12); put(glow, 1292, -56); put(keepTag, 902, 290);
 
-    function layout(width) {
-      const small = width < 700;
-      W = small ? 420 : Math.max(900, Math.min(1500, width));
-      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      svg.classList.toggle('small', small);
-      svg.textContent = '';
-      const s = small ? 0.66 : 1;
-      p = { s, small, gate: small ? W * 0.62 : Math.min(W * 0.6, W - 512), len: 300 * s };
-      p.start = small ? 6 : W * 0.05;
-      p.before = p.gate - p.len - 14;
-      p.after = small ? p.before + 58 : p.gate + 38;
+    // the boat, in its own units (one unit = one pixel of the stage at full size)
+    const boat = box('boat'), K = .56;
+    const mirror = add('boat', K, boat, 'mirror');
+    add('boat', K, boat, 'hull');
+    const lead = add('lead', .44, boat), arm = add('arm', .44, boat);
+    const spots = [250, 392, 534];
+    const bodies = spots.map((x, i) => add(`r${i + 1}`, .4, boat, 'row'));
+    const crates = labels.items.map((name, i) => { const g = box('crate', boat); const ok = add('lit', .31, g), bad = add('empty', .31, g), t = tag('t-item', name, g); g.style.transform = `translate(${628 + i * 82}px,${i ? -80 : -70}px)`; return { g, ok, bad, t }; });
+    add('boat', K, boat, 'front');
+    const oars = spots.map((x, i) => add(`o${i + 1}`, .4, boat, 'oar'));
+    const leadTag = tag('t-lead', labels.lead, boat), workTag = tag('t-work', labels.workers, boat);
+    put(mirror, 0, 262, 0, 1, -.55); put(leadTag, 24, -268); put(workTag, 372, -170);
+    let k = 1;
 
-      // gate post and lamp stand behind the boat
-      el(svg, 'rect', { x: p.gate - 5, y: 76, width: 10, height: 200, rx: 5, fill: C.post });
-      p.lamp = el(svg, 'circle', { cx: p.gate, cy: 66, r: 25 });
-      p.sign = el(svg, 'path', { fill: 'none', 'stroke-width': 6.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-      el(svg, 'text', { x: p.gate, y: 26, 'text-anchor': 'middle', class: 'lab' }, labels.gate);
-
-      // the person who decides
-      const yx = W - (small ? 56 : 92);
-      el(svg, 'rect', { x: yx - (small ? 40 : 62), y: 214, width: 200, height: 16, rx: 5, fill: C.post });
-      for (const d of [-14, 24]) el(svg, 'rect', { x: yx + d, y: 228, width: 9, height: 60, fill: C.post });
-      p.arm = el(svg, 'path', { stroke: C.you, 'stroke-width': 13, 'stroke-linecap': 'round', fill: 'none' });
-      el(svg, 'path', { d: `M${yx} 202V142`, stroke: C.you, 'stroke-width': 25, 'stroke-linecap': 'round' });
-      el(svg, 'circle', { cx: yx, cy: 104, r: 17, fill: C.you });
-      el(svg, 'text', { x: yx, y: 70, 'text-anchor': 'middle', class: 'lab' }, labels.you);
-      p.yx = yx;
-
-      p.boat = el(svg, 'g', {});
-      const b = p.boat;
-      p.crates = labels.items.map((name, i) => {
-        const g = el(b, 'g', {});
-        const x = 212 + i * 41;
-        const box = el(g, 'rect', { x, y: DECK - 40, width: 36, height: 38, rx: 4 });
-        const t = el(g, 'text', { x: x + 18, y: DECK - 15, 'text-anchor': 'middle', class: 'crate' }, name);
-        return { box, t };
-      });
-      p.cox = el(b, 'path', { d: `M36 ${DECK - 16}V${DECK - 54}`, stroke: C.lead, 'stroke-width': 22, 'stroke-linecap': 'round' });
-      el(b, 'circle', { cx: 36, cy: DECK - 88, r: 15, fill: C.lead });
-      p.rowers = [80, 125, 170].map((x) => ({
-        x,
-        body: el(b, 'path', { stroke: C.white, 'stroke-width': 22, 'stroke-linecap': 'round' }),
-        head: el(b, 'circle', { r: 15, fill: C.white }),
-      }));
-      el(b, 'path', { d: `M4 ${DECK}H300C290 ${DECK + 26} 270 ${DECK + 32} 246 ${DECK + 32}H58C30 ${DECK + 32} 12 ${DECK + 24} 4 ${DECK}Z`, fill: C.white });
-      p.oars = p.rowers.map(() => el(b, 'path', { stroke: C.lead, 'stroke-width': 6, 'stroke-linecap': 'round', fill: 'none' }));
-      p.leadLab = el(b, 'text', { x: 36, y: DECK - 116, 'text-anchor': 'middle', class: 'lab in' }, labels.lead);
-      p.workLab = el(b, 'text', { x: 150, y: DECK - 116, 'text-anchor': 'middle', class: 'lab in' }, labels.workers);
-
-      // the board that stops the boat, then the water in front of everything
-      p.board = el(svg, 'rect', { x: p.gate - 11, width: 22, height: 112, rx: 4, fill: C.shut });
-      p.water = el(svg, 'path', { fill: C.water });
-      p.wave = el(svg, 'path', { fill: 'none', stroke: C.wave, 'stroke-width': 5, 'stroke-linecap': 'round' });
+    function layout() {
+      const w = root.clientWidth, h = root.clientHeight; k = Math.max(w / 1536, h / 1024);
+      const small = w < 700, spare = 1536 * k - w;                       // a phone sees part of the stage and follows the boat
+      stage.dataset.small = small; stage.style.setProperty('--k', k); stage.spare = spare;
     }
 
     /* x: 0 start, 1 at the gate, 2 at the dock. gate: 0 shut, 1 open. stroke: rowing phase in turns.
        crates: per item 'ok' | 'empty' | 'gone'. pass: true | false | null (not judged yet) */
     function draw(st) {
-      const pos = st.x <= 1 ? lerp(p.start, p.before, st.x) : lerp(p.before, p.after, st.x - 1);
-      const bob = Math.sin(st.time * 2.1) * 1.6;
-      p.boat.setAttribute('transform', `translate(${pos} ${(1 - p.s) * DECK + bob}) scale(${p.s})`);
-      const a = st.stroke * Math.PI * 2;
-      p.rowers.forEach((r, i) => {
-        const lean = 13 + 10 * Math.cos(a);
-        r.body.setAttribute('d', `M${r.x} ${DECK - 16}L${r.x + lean} ${DECK - 53}`);
-        r.head.setAttribute('cx', r.x + lean * 1.65);
-        r.head.setAttribute('cy', DECK - 87 + Math.abs(lean) * 0.12);
-        const bx = r.x - 26 + 26 * Math.cos(a), by = DECK + 38 + 9 * Math.sin(a);
-        p.oars[i].setAttribute('d', `M${r.x + lean * 0.8 + 6} ${DECK - 26}L${bx} ${by}`);
-      });
-      st.crates.forEach((c, i) => {
-        const { box, t } = p.crates[i];
-        box.setAttribute('fill', c === 'ok' ? C.lead : 'none');
-        box.setAttribute('stroke', c === 'ok' ? C.lead : C.shut);
-        box.setAttribute('stroke-width', 3.5);
-        box.setAttribute('stroke-dasharray', c === 'gone' ? '5 6' : 'none');
-        t.setAttribute('fill', c === 'ok' ? C.ink : C.white);
-        t.setAttribute('opacity', c === 'gone' ? 0 : 1);
-      });
-      p.board.setAttribute('y', lerp(146, 262, st.gate));
-      const g = p.gate;
-      p.lamp.setAttribute('fill', st.pass == null ? C.post : st.pass ? C.white : C.shut);
-      p.sign.setAttribute('stroke', st.pass ? C.water : C.white);
-      p.sign.setAttribute('d', st.pass == null ? '' : st.pass ? `M${g - 10} 67l7 8 13-16` : `M${g - 8} 58l16 16M${g + 8} 58l-16 16`);
-      const up = Math.max(0, Math.min(1, (st.x - 1.55) / 0.45));
-      p.arm.setAttribute('d', `M${p.yx - 6} 144L${p.yx - lerp(24, 40, up)} ${lerp(182, 98, up)}`);
-      let d = `M0 ${H}V${SURFACE}`, w = '';
-      const n = Math.ceil(W / 60);
-      for (let i = 0; i < n; i++) d += `q15 ${i % 2 ? 7 : -7} 30 0t30 0`;
-      p.water.setAttribute('d', d + `V${H}Z`);
-      const drift = (st.time * 14) % 120;
-      for (let i = -1; i < W / 120 + 1; i++) w += `M${i * 120 + drift} 284h44M${i * 120 + 66 - drift} 308h30`;
-      p.wave.setAttribute('d', w);
+      const t = st.time, near = cl(st.x), far = io(cl(st.x - 1)), bob = Math.sin(t * 1.7) * 3, s = lerp(1.06, .6, far);
+      const bx = lerp(lerp(-760, 108, near), 918, far), by = lerp(716, 640, far) + bob * s;
+      put(boat, bx, by, Math.sin(t * 1.7 + 1) * .5, s);
+      const a = st.stroke * Math.PI * 2, pull = Math.cos(a), dip = Math.sin(a);
+      bodies.forEach((n, i) => { const d = Math.sin(t * 1.9 + i * 1.3) * .5; put(n, spots[i] - 84, -128 + Math.abs(pull) * 2, 5 + 7 * pull + d); });
+      oars.forEach((n, i) => put(n, spots[i] - 74 + 16 * pull, -26 - 5 * dip, 19 + 8 * dip - 3 * pull));
+      const cheer = st.pass === true ? 1 : 0, scold = st.pass === false ? 1 : 0;
+      put(lead, 6, -222, Math.sin(t * 1.2) * .8 + 1.5 * pull * (st.x < .995 ? 1 : 0));
+      put(arm, 92, -172, cheer ? -16 + Math.sin(t * 7) * 7 : scold ? 18 + Math.sin(t * 2) * 3 : 8 + 7 * pull);
+      st.crates.forEach((c, i) => { const q = crates[i]; q.ok.style.opacity = c === 'ok' ? 1 : 0; q.bad.style.opacity = c === 'empty' ? 1 : 0; q.g.dataset.is = c; });
+      // the two leaves swing away from us: they narrow towards their hinges
+      const g = io(st.gate);
+      put(L, 880, 316, 0, lerp(1, .13, g), 1); put(R, 1138, 358, 0, lerp(1, .13, g), 1); R.style.transformOrigin = '100% 0';
+      no.style.opacity = st.pass === true ? 0 : 1; yes.style.opacity = st.pass === true ? 1 : 0;
+      put(no, 568, 156, scold ? Math.sin(t * 9) * 1.6 : Math.sin(t * 1.1) * .8); put(yes, 566, 150 + Math.abs(Math.sin(t * 4.2)) * 7, 0);
+      you.style.opacity = youTag.style.opacity = cl(g * 2.4 - .6); put(you, 1262, 372, far * Math.sin(t * 3) * 1.2);
+      glow.style.opacity = .55 + .3 * Math.sin(t * 5) * Math.sin(t * 2.3);
+      glints.forEach((n, i) => { n.style.opacity = Math.max(0, Math.sin(t * 1.4 + i * Math.PI)) * .75; put(n, i ? Math.sin(t * .8) * 14 : -Math.sin(t * .7) * 14, 650, 0, i ? -1 : 1, 1); });
+      const want = stage.spare > 0 ? cl((bx + 420 * s - (root.clientWidth / k) / 2) / (1536 - root.clientWidth / k)) : 0;
+      stage.style.transform = `translate(${(-stage.spare * want).toFixed(1)}px,${root.dataset.low ? (root.clientHeight - 1024 * k).toFixed(1) : 0}px) scale(${k})`;
     }
+    layout();
     return { layout, draw };
   };
 })();

@@ -28,23 +28,23 @@ T = {
     'en': {
         'title': 'NJ-Crew: run a crew of AI agents and check every “done”',
         'desc': 'A free method for running several AI agents at once: 14 rules and one small Python checker. Any model, any framework, local models too.',
-        'h1': ['Run a crew of AI agents.', 'Check every “done”.'],
-        'lede': 'NJ-Crew is a free method: 14 rules and one small checker. It works with any AI model, including the ones on your own machine.',
-        'start': 'Start with one message', 'code': 'See it on GitHub', 'other': 'العربية', 'other_lang': 'ar',
+        'h1': ['Check every', '“done”.'],
+        'lede': 'The free way to run a crew of AI agents.',
+        'start': 'Start with one message', 'other': 'العربية', 'other_lang': 'ar',
         'nav': [('#one', 'One or many'), ('#rules', 'The rules'), ('#start', 'Start')],
-        'scene': 'A boat rows from left to right. One lead faces three workers. A gate stops the boat when its report is incomplete. Past the gate, a person decides.',
+        'scene': 'A canal lock at dusk. A lead in a yellow coat and three rowers bring two crates to a gate. The keeper opens it only when every crate carries a light. Behind the gate, a person decides.',
         'lead': 'Lead', 'workers': 'Workers', 'gate': 'Gate', 'you': 'You decide',
-        'break': 'Now you be the careless agent',
-        'break_p': 'The crew hands in a report on two items. Spoil it and see what the gate says.',
+        'break': 'Be the careless agent.',
+        'break_p': 'Spoil the report. The keeper will see it.',
         'switches': ['Say “done”, show nothing', 'Skip an item', 'Rename an item', 'Invent a verdict', 'Leave out what was seen'],
         'pass': 'The gate is open', 'fail': 'The gate is shut',
         'real': 'These are the real answers of <code dir="ltr">crew_check.py</code>, saved for every combination. The gate checks that the report is complete and its evidence is there. Whether the evidence is right is the verifier’s job, then yours.',
-        'one_h': 'First, ask if you need a crew at all.',
-        'one_p': 'One study compared crews with a single agent. Depending on the work, the crew did far better or far worse.',
+        'one_h': 'Do you need a crew at all?',
+        'one_p': 'One study tested it. A crew can pull ahead, or drift backwards.',
         'good': 'Work that splits into separate parts', 'bad': 'Steps that depend on each other',
         'one_src': f'Best and worst results in <a href="{S}">Kim et al., 2025</a>: financial reasoning and step-by-step planning. By <a href="{S1}">one vendor’s count</a>, a crew also uses about 15 times the tokens of a chat.',
         'one_end': 'So rule 1 is: start with one agent.',
-        'rules_h': '14 rules. Open one to see why it exists.',
+        'rules_h': '14 rules, each from a real mistake.',
         'rules_p': 'The mark shows the rules the checker already covers, in full or in part. The rest you follow, or write as a check of your own.',
         'in_code': 'Tested by the checker',
         'start_h': 'Hand it to your agent.',
@@ -61,23 +61,23 @@ T = {
     'ar': {
         'title': 'NJ-Crew: فريق وكلاء ذكاء اصطناعي، وكل «انتهيت» لها فحص',
         'desc': 'منهج مجاني لتشغيل عدة وكلاء ذكاء اصطناعي معاً: 14 قاعدة وأداة فحص صغيرة بلغة Python. مع أي نموذج وأي إطار عمل، ومع النماذج المحلية أيضاً.',
-        'h1': ['فريق من وكلاء الذكاء الاصطناعي.', 'وكل «انتهيت» لها فحص.'],
-        'lede': 'NJ-Crew منهج مجاني: 14 قاعدة وأداة فحص صغيرة. يعمل مع أي نموذج ذكاء اصطناعي، حتى النماذج التي على جهازك.',
-        'start': 'ابدأ برسالة واحدة', 'code': 'شاهده على GitHub', 'other': 'English', 'other_lang': 'en',
+        'h1': ['كل «انتهيت»', 'لها فحص.'],
+        'lede': 'منهج مجاني لتشغيل فريق من وكلاء الذكاء الاصطناعي.',
+        'start': 'ابدأ برسالة واحدة', 'other': 'English', 'other_lang': 'en',
         'nav': [('#one', 'واحد أم فريق'), ('#rules', 'القواعد'), ('#start', 'ابدأ')],
-        'scene': 'قارب يجدّف من اليسار إلى اليمين. قائد واحد يواجه ثلاثة عاملين. بوابة توقف القارب إذا كان تقريره ناقصاً. وبعد البوابة شخص يقرر.',
+        'scene': 'بوابة قناة عند الغروب. قائد بمعطف أصفر وثلاثة مجدّفين يحملون صندوقين إلى البوابة. لا تفتحها الحارسة إلا إذا كان على كل صندوق ضوء. وخلف البوابة شخص يقرر.',
         'lead': 'القائد', 'workers': 'العاملون', 'gate': 'البوابة', 'you': 'أنت تقرر',
-        'break': 'جرّب الآن أن تكون الوكيل المهمل',
-        'break_p': 'يسلّم الفريق تقريراً عن بندين. أفسده وانظر ماذا تقول البوابة.',
+        'break': 'كن أنت الوكيل المهمل.',
+        'break_p': 'أفسد التقرير، وستنتبه الحارسة.',
         'switches': ['قل «انتهيت» بلا دليل', 'تجاوز بنداً', 'غيّر اسم بند', 'اخترع نتيجة', 'لا تذكر ما رأيت'],
         'pass': 'البوابة مفتوحة', 'fail': 'البوابة مغلقة',
         'real': 'هذه إجابات <code dir="ltr">crew_check.py</code> الحقيقية، محفوظة لكل الاحتمالات. تفحص البوابة أن التقرير مكتمل وأن دليله موجود. أما صحة الدليل فيراجعها المدقق، ثم أنت.',
-        'one_h': 'اسأل أولاً: هل تحتاج إلى فريق أصلاً؟',
-        'one_p': 'قارنت دراسة بين فرق الوكلاء والوكيل الواحد. وبحسب نوع العمل، كان الفريق أفضل بكثير أو أسوأ بكثير.',
+        'one_h': 'هل تحتاج إلى فريق أصلاً؟',
+        'one_p': 'اختبرت دراسة ذلك: قد يسبق الفريق، وقد يرجع إلى الوراء.',
         'good': 'عمل ينقسم إلى أجزاء مستقلة', 'bad': 'خطوات يعتمد بعضها على بعض',
         'one_src': f'أفضل نتيجة وأسوأ نتيجة في <a href="{S}">دراسة <bdi>Kim et al., 2025</bdi></a>: التحليل المالي والتخطيط خطوة بخطوة. و<a href="{S1}">بحساب إحدى الشركات</a>، يستهلك الفريق أيضاً نحو 15 ضعف ما تستهلكه المحادثة العادية من الرموز (tokens).',
         'one_end': 'لذلك فالقاعدة الأولى: ابدأ بوكيل واحد.',
-        'rules_h': '14 قاعدة. افتح أي واحدة لترى سببها.',
+        'rules_h': '14 قاعدة، كل واحدة من خطأ حقيقي.',
         'rules_p': 'العلامة تدل على القواعد التي تغطيها الأداة، كلياً أو جزئياً. أما الباقي فتلتزم به، أو تكتب له فحصاً بنفسك.',
         'in_code': 'تفحصها الأداة',
         'start_h': 'سلّمه إلى وكيلك.',
@@ -184,7 +184,7 @@ def page(lang: str, answers: list) -> str:
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
 <meta name="author" content="Nader Alzghoul">
-<meta name="theme-color" content="#0F5C63">
+<meta name="theme-color" content="#023D42">
 <link rel="canonical" href="{here}">
 <link rel="alternate" hreflang="en" href="{URL}">
 <link rel="alternate" hreflang="ar" href="{URL}ar/">
@@ -221,12 +221,12 @@ def page(lang: str, answers: list) -> str:
 <section class="hero">
 <div class="say"><h1><span>{e(t['h1'][0])}</span> <span>{e(t['h1'][1])}</span></h1>
 <div><p>{e(t['lede'])}</p>
-<p class="act"><a class="go" href="#start">{e(t['start'])}</a><a class="plain" href="{REPO}">{e(t['code'])}</a></p></div></div>
-<svg id="scene" role="img" aria-label="{e(t['scene'])}" direction="{'rtl' if lang == 'ar' else 'ltr'}"></svg>
+<p class="act"><a class="go" href="#start">{e(t['start'])}</a></p></div></div>
+<div class="water"><div id="scene" role="img" aria-label="{e(t['scene'])}"></div></div>
 <div class="river"><div class="play">
 <div class="spoil"><h2>{e(t['break'])}</h2><p>{e(t['break_p'])}</p>
 <fieldset><legend class="vh">{e(t['break'])}</legend>{switches}</fieldset></div>
-<div class="says"><p id="verdict" class="verdict" aria-live="polite">{e(t['pass'])}</p>
+<div class="says"><div class="judge"><p id="verdict" class="verdict" aria-live="polite">{e(t['pass'])}</p><div class="face" id="face" aria-hidden="true"><img class="yes" src="{up}art/yes.webp" alt="" width="541" height="343"><img class="no" src="{up}art/no.webp" alt="" width="537" height="331"></div></div>
 <pre id="answer" dir="ltr" lang="en" tabindex="0">{e(chr(10).join(answers[0]))}</pre>
 <p class="note">{t['real']}</p></div>
 </div></div>
@@ -234,17 +234,17 @@ def page(lang: str, answers: list) -> str:
 <section id="one" class="one"><div class="in">
 <h2>{e(t['one_h'])}</h2><p class="lead">{e(t['one_p'])}</p>
 <dl class="bars">
-<div class="good"><dt>{e(t['good'])}</dt><dd><i></i><b dir="ltr">+80.8%</b></dd></div>
-<div class="bad"><dt>{e(t['bad'])}</dt><dd><i></i><b dir="ltr">−70.0%</b></dd></div>
+<div class="good"><dt>{e(t['good'])}</dt><dd><i></i><span class="mini" aria-hidden="true"><img src="{up}art/boat.webp" alt="" width="1474" height="290"><img class="a" src="{up}art/r1.webp" alt="" width="360" height="376"><img class="b" src="{up}art/r2.webp" alt="" width="381" height="367"><img class="c" src="{up}art/r3.webp" alt="" width="346" height="376"><img class="f" src="{up}art/boat.webp" alt="" width="1474" height="290"></span><b dir="ltr">+80.8%</b></dd></div>
+<div class="bad"><dt>{e(t['bad'])}</dt><dd><i></i><span class="mini" aria-hidden="true"><img src="{up}art/boat.webp" alt="" width="1474" height="290"><img class="a" src="{up}art/r1.webp" alt="" width="360" height="376"><img class="b" src="{up}art/r2.webp" alt="" width="381" height="367"><img class="c" src="{up}art/r3.webp" alt="" width="346" height="376"><img class="f" src="{up}art/boat.webp" alt="" width="1474" height="290"></span><b dir="ltr">−70.0%</b></dd></div>
 </dl>
 <p class="end">{e(t['one_end'])}</p><p class="src">{t['one_src']}</p>
 </div></section>
-<section id="rules" class="rules"><div class="in">
+<section id="rules" class="rules"><div class="in"><img class="keeper" src="{up}art/no.webp" alt="" width="537" height="331" loading="lazy">
 <h2>{e(t['rules_h'])}</h2><p class="lead"><img src="{up}logo/gate.svg" width="26" height="26" alt=""> {e(t['rules_p'])}</p>
 <ol>
 {items}</ol>
 </div></section>
-<section id="start" class="start"><div class="in">
+<section id="start" class="start"><div class="in"><div class="coat" aria-hidden="true"><img src="{up}art/lead.webp" alt="" width="363" height="661" loading="lazy"><img class="w" src="{up}art/arm.webp" alt="" width="333" height="285" loading="lazy"></div>
 <div><h2>{e(t['start_h'])}</h2><p class="lead">{e(t['start_p'])}</p>
 <div class="prompt"><p id="prompt">{e(t['prompt']).replace(REPO, f'<bdi>{REPO}</bdi>')}</p><button type="button" id="copy">{e(t['copy'])}</button></div></div>
 <div><h3>{e(t['own_h'])}</h3><p>{e(t['own_p'])}</p>

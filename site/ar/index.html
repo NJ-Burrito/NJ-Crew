@@ -6,7 +6,7 @@
 <title>NJ-Crew: فريق وكلاء ذكاء اصطناعي، وكل «انتهيت» لها فحص</title>
 <meta name="description" content="منهج مجاني لتشغيل عدة وكلاء ذكاء اصطناعي معاً: 14 قاعدة وأداة فحص صغيرة بلغة Python. مع أي نموذج وأي إطار عمل، ومع النماذج المحلية أيضاً.">
 <meta name="author" content="Nader Alzghoul">
-<meta name="theme-color" content="#0F5C63">
+<meta name="theme-color" content="#023D42">
 <link rel="canonical" href="https://nj-burrito.github.io/NJ-Crew/ar/">
 <link rel="alternate" hreflang="en" href="https://nj-burrito.github.io/NJ-Crew/">
 <link rel="alternate" hreflang="ar" href="https://nj-burrito.github.io/NJ-Crew/ar/">
@@ -20,9 +20,9 @@
 <meta property="og:image" content="https://nj-burrito.github.io/NJ-Crew/social-card.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="قارب يجدّف من اليسار إلى اليمين. قائد واحد يواجه ثلاثة عاملين. بوابة توقف القارب إذا كان تقريره ناقصاً. وبعد البوابة شخص يقرر.">
+<meta property="og:image:alt" content="بوابة قناة عند الغروب. قائد بمعطف أصفر وثلاثة مجدّفين يحملون صندوقين إلى البوابة. لا تفتحها الحارسة إلا إذا كان على كل صندوق ضوء. وخلف البوابة شخص يقرر.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image:alt" content="قارب يجدّف من اليسار إلى اليمين. قائد واحد يواجه ثلاثة عاملين. بوابة توقف القارب إذا كان تقريره ناقصاً. وبعد البوابة شخص يقرر.">
+<meta name="twitter:image:alt" content="بوابة قناة عند الغروب. قائد بمعطف أصفر وثلاثة مجدّفين يحملون صندوقين إلى البوابة. لا تفتحها الحارسة إلا إذا كان على كل صندوق ضوء. وخلف البوابة شخص يقرر.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "NJ-Crew", "url": "https://nj-burrito.github.io/NJ-Crew/ar/", "description": "منهج مجاني لتشغيل عدة وكلاء ذكاء اصطناعي معاً: 14 قاعدة وأداة فحص صغيرة بلغة Python. مع أي نموذج وأي إطار عمل، ومع النماذج المحلية أيضاً.", "inLanguage": "ar", "codeRepository": "https://github.com/NJ-Burrito/NJ-Crew", "programmingLanguage": "Python", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "@id": "https://nj-burrito.github.io/#person", "name": "Nader Alzghoul"}}</script>
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
@@ -41,28 +41,28 @@
 </header>
 <main id="main">
 <section class="hero">
-<div class="say"><h1><span>فريق من وكلاء الذكاء الاصطناعي.</span> <span>وكل «انتهيت» لها فحص.</span></h1>
-<div><p>NJ-Crew منهج مجاني: 14 قاعدة وأداة فحص صغيرة. يعمل مع أي نموذج ذكاء اصطناعي، حتى النماذج التي على جهازك.</p>
-<p class="act"><a class="go" href="#start">ابدأ برسالة واحدة</a><a class="plain" href="https://github.com/NJ-Burrito/NJ-Crew">شاهده على GitHub</a></p></div></div>
-<svg id="scene" role="img" aria-label="قارب يجدّف من اليسار إلى اليمين. قائد واحد يواجه ثلاثة عاملين. بوابة توقف القارب إذا كان تقريره ناقصاً. وبعد البوابة شخص يقرر." direction="rtl"></svg>
+<div class="say"><h1><span>كل «انتهيت»</span> <span>لها فحص.</span></h1>
+<div><p>منهج مجاني لتشغيل فريق من وكلاء الذكاء الاصطناعي.</p>
+<p class="act"><a class="go" href="#start">ابدأ برسالة واحدة</a></p></div></div>
+<div class="water"><div id="scene" role="img" aria-label="بوابة قناة عند الغروب. قائد بمعطف أصفر وثلاثة مجدّفين يحملون صندوقين إلى البوابة. لا تفتحها الحارسة إلا إذا كان على كل صندوق ضوء. وخلف البوابة شخص يقرر."></div></div>
 <div class="river"><div class="play">
-<div class="spoil"><h2>جرّب الآن أن تكون الوكيل المهمل</h2><p>يسلّم الفريق تقريراً عن بندين. أفسده وانظر ماذا تقول البوابة.</p>
-<fieldset><legend class="vh">جرّب الآن أن تكون الوكيل المهمل</legend><label><input type="checkbox" value="1"><span>قل «انتهيت» بلا دليل</span></label><label><input type="checkbox" value="2"><span>تجاوز بنداً</span></label><label><input type="checkbox" value="4"><span>غيّر اسم بند</span></label><label><input type="checkbox" value="8"><span>اخترع نتيجة</span></label><label><input type="checkbox" value="16"><span>لا تذكر ما رأيت</span></label></fieldset></div>
-<div class="says"><p id="verdict" class="verdict" aria-live="polite">البوابة مفتوحة</p>
+<div class="spoil"><h2>كن أنت الوكيل المهمل.</h2><p>أفسد التقرير، وستنتبه الحارسة.</p>
+<fieldset><legend class="vh">كن أنت الوكيل المهمل.</legend><label><input type="checkbox" value="1"><span>قل «انتهيت» بلا دليل</span></label><label><input type="checkbox" value="2"><span>تجاوز بنداً</span></label><label><input type="checkbox" value="4"><span>غيّر اسم بند</span></label><label><input type="checkbox" value="8"><span>اخترع نتيجة</span></label><label><input type="checkbox" value="16"><span>لا تذكر ما رأيت</span></label></fieldset></div>
+<div class="says"><div class="judge"><p id="verdict" class="verdict" aria-live="polite">البوابة مفتوحة</p><div class="face" id="face" aria-hidden="true"><img class="yes" src="../art/yes.webp" alt="" width="541" height="343"><img class="no" src="../art/no.webp" alt="" width="537" height="331"></div></div>
 <pre id="answer" dir="ltr" lang="en" tabindex="0">PASS</pre>
 <p class="note">هذه إجابات <code dir="ltr">crew_check.py</code> الحقيقية، محفوظة لكل الاحتمالات. تفحص البوابة أن التقرير مكتمل وأن دليله موجود. أما صحة الدليل فيراجعها المدقق، ثم أنت.</p></div>
 </div></div>
 </section>
 <section id="one" class="one"><div class="in">
-<h2>اسأل أولاً: هل تحتاج إلى فريق أصلاً؟</h2><p class="lead">قارنت دراسة بين فرق الوكلاء والوكيل الواحد. وبحسب نوع العمل، كان الفريق أفضل بكثير أو أسوأ بكثير.</p>
+<h2>هل تحتاج إلى فريق أصلاً؟</h2><p class="lead">اختبرت دراسة ذلك: قد يسبق الفريق، وقد يرجع إلى الوراء.</p>
 <dl class="bars">
-<div class="good"><dt>عمل ينقسم إلى أجزاء مستقلة</dt><dd><i></i><b dir="ltr">+80.8%</b></dd></div>
-<div class="bad"><dt>خطوات يعتمد بعضها على بعض</dt><dd><i></i><b dir="ltr">−70.0%</b></dd></div>
+<div class="good"><dt>عمل ينقسم إلى أجزاء مستقلة</dt><dd><i></i><span class="mini" aria-hidden="true"><img src="../art/boat.webp" alt="" width="1474" height="290"><img class="a" src="../art/r1.webp" alt="" width="360" height="376"><img class="b" src="../art/r2.webp" alt="" width="381" height="367"><img class="c" src="../art/r3.webp" alt="" width="346" height="376"><img class="f" src="../art/boat.webp" alt="" width="1474" height="290"></span><b dir="ltr">+80.8%</b></dd></div>
+<div class="bad"><dt>خطوات يعتمد بعضها على بعض</dt><dd><i></i><span class="mini" aria-hidden="true"><img src="../art/boat.webp" alt="" width="1474" height="290"><img class="a" src="../art/r1.webp" alt="" width="360" height="376"><img class="b" src="../art/r2.webp" alt="" width="381" height="367"><img class="c" src="../art/r3.webp" alt="" width="346" height="376"><img class="f" src="../art/boat.webp" alt="" width="1474" height="290"></span><b dir="ltr">−70.0%</b></dd></div>
 </dl>
 <p class="end">لذلك فالقاعدة الأولى: ابدأ بوكيل واحد.</p><p class="src">أفضل نتيجة وأسوأ نتيجة في <a href="https://arxiv.org/abs/2512.08296">دراسة <bdi>Kim et al., 2025</bdi></a>: التحليل المالي والتخطيط خطوة بخطوة. و<a href="https://www.anthropic.com/engineering/multi-agent-research-system">بحساب إحدى الشركات</a>، يستهلك الفريق أيضاً نحو 15 ضعف ما تستهلكه المحادثة العادية من الرموز (tokens).</p>
 </div></section>
-<section id="rules" class="rules"><div class="in">
-<h2>14 قاعدة. افتح أي واحدة لترى سببها.</h2><p class="lead"><img src="../logo/gate.svg" width="26" height="26" alt=""> العلامة تدل على القواعد التي تغطيها الأداة، كلياً أو جزئياً. أما الباقي فتلتزم به، أو تكتب له فحصاً بنفسك.</p>
+<section id="rules" class="rules"><div class="in"><img class="keeper" src="../art/no.webp" alt="" width="537" height="331" loading="lazy">
+<h2>14 قاعدة، كل واحدة من خطأ حقيقي.</h2><p class="lead"><img src="../logo/gate.svg" width="26" height="26" alt=""> العلامة تدل على القواعد التي تغطيها الأداة، كلياً أو جزئياً. أما الباقي فتلتزم به، أو تكتب له فحصاً بنفسك.</p>
 <ol>
 <li><details><summary><span>ابدأ بوكيل واحد</span></summary><p>متى أجاد وكيل واحد العمل، فإضافة غيره تكلّف أكثر بكثير وتفيد قليلاً.</p></details></li>
 <li><details><summary><span>سمِّ الأدوار بما تفعله</span><img src="../logo/gate.svg" width="26" height="26" alt="تفحصها الأداة" title="تفحصها الأداة"></summary><p>كلّف يوم واحد 6.6 أضعاف اليوم الذي قبله، لأن معظم العاملين كانوا على أغلى نموذج.</p></details></li>
@@ -80,7 +80,7 @@
 <li><details><summary><span>أنهِ العمل وأغلق كل شيء</span></summary><p>عدم معرفة وقت التوقف يشكّل 12.4% من حالات الفشل في دراسة عن فرق الوكلاء.</p></details></li>
 </ol>
 </div></section>
-<section id="start" class="start"><div class="in">
+<section id="start" class="start"><div class="in"><div class="coat" aria-hidden="true"><img src="../art/lead.webp" alt="" width="363" height="661" loading="lazy"><img class="w" src="../art/arm.webp" alt="" width="333" height="285" loading="lazy"></div>
 <div><h2>سلّمه إلى وكيلك.</h2><p class="lead">الصق هذا في أداة الذكاء الاصطناعي التي تستخدمها. يكفي أن تستطيع قراءة صفحة ويب أو مجلد.</p>
 <div class="prompt"><p id="prompt">اقرأ الملف AGENTS.md في <bdi>https://github.com/NJ-Burrito/NJ-Crew</bdi> واتبعه بصفتك القائد. اسألني ما المهمة ومتى تُعد منتهية. استخدم وكيلاً واحداً إلا إذا كان العمل ينقسم فعلاً.</p><button type="button" id="copy">انسخ</button></div></div>
 <div><h3>أو جرّب أداة الفحص بنفسك</h3><p>تحتاج إلى Python 3.9 أو أحدث. لا شيء للتثبيت، ولا يخرج شيء من جهازك.</p>
