@@ -27,7 +27,7 @@
     const boat = box('boat'), K = .56;
     const mirror = add('boat', K, boat, 'mirror');
     add('boat', K, boat, 'hull');
-    const lead = add('lead', .44, boat), arm = add('arm', .44, boat);
+    const arm = add('arm', .44, boat), lead = add('lead', .44, boat);   // the far arm: it comes out from behind the coat, at the shoulder
     const spots = [250, 392, 534];
     const bodies = spots.map((x, i) => add(`r${i + 1}`, .4, boat, 'row'));
     const crates = labels.items.map((name, i) => { const g = box('crate', boat); const ok = add('lit', .31, g), bad = add('empty', .31, g), t = tag('t-item', name, g); g.style.transform = `translate(${628 + i * 82}px,${i ? -80 : -70}px)`; return { g, ok, bad, t }; });
@@ -54,7 +54,7 @@
       oars.forEach((n, i) => put(n, spots[i] - 74 + 16 * pull, -26 - 5 * dip, 19 + 8 * dip - 3 * pull));
       const cheer = st.pass === true ? 1 : 0, scold = st.pass === false ? 1 : 0;
       put(lead, 6, -222, Math.sin(t * 1.2) * .8 + 1.5 * pull * (st.x < .995 ? 1 : 0));
-      put(arm, 92, -172, cheer ? -16 + Math.sin(t * 7) * 7 : scold ? 18 + Math.sin(t * 2) * 3 : 8 + 7 * pull);
+      put(arm, 112, -202, cheer ? -14 + Math.sin(t * 7) * 7 : scold ? 11 + Math.sin(t * 2) * 3 : 3 + 6 * pull);
       st.crates.forEach((c, i) => { const q = crates[i]; q.ok.style.opacity = c === 'ok' ? 1 : 0; q.bad.style.opacity = c === 'empty' ? 1 : 0; q.g.dataset.is = c; });
       // the two leaves swing away from us: they narrow towards their hinges
       const g = io(st.gate);

@@ -130,6 +130,11 @@ RULES = {
 }
 
 
+# header and footer (one structure on the four tool sites; @UP@ is the way back to the site root)
+HEADER = {'en': '<header class="nav" id="nav"><a class="home" href="#main" aria-label="NJ-Crew"><img src="@UP@logo/lockup-dark.svg" alt="" width="178" height="48"></a><nav aria-label="Main"><a class="sec" href="#one">One or many</a><a class="sec" href="#rules">The rules</a><a class="tongue" href="ar/" lang="ar" hreflang="ar">العربية</a><a class="cta" href="#start">Start</a></nav></header>', 'ar': '<header class="nav" id="nav"><a class="home" href="#main" aria-label="NJ-Crew"><img src="@UP@logo/lockup-dark.svg" alt="" width="178" height="48"></a><nav aria-label="الرئيسية"><a class="sec" href="#one">واحد أم فريق</a><a class="sec" href="#rules">القواعد</a><a class="tongue" href="../" lang="en" hreflang="en">English</a><a class="cta" href="#start">ابدأ</a></nav></header>'}
+FOOTER = {'en': '<footer class="fin"><div class="scene-end" aria-hidden="true"><img class="sky" src="@UP@art/lock.webp" alt="" width="1536" height="1024" loading="lazy"><span class="home-boat"><span class="mini"><img src="@UP@art/boat.webp" alt="" width="1474" height="290" loading="lazy"><img class="a" src="@UP@art/r1.webp" alt="" width="360" height="376" loading="lazy"><img class="b" src="@UP@art/r2.webp" alt="" width="381" height="367" loading="lazy"><img class="c" src="@UP@art/r3.webp" alt="" width="346" height="376" loading="lazy"><img class="f" src="@UP@art/boat.webp" alt="" width="1474" height="290" loading="lazy"></span></span></div>\n<div class="last"><p class="line">Now, you decide.</p><a class="go" href="#start">Start with one message</a></div>\n<div class="cols"><section><h2>On this page</h2><ul><li><a href="#one">One or many</a></li><li><a href="#rules">The rules</a></li><li><a href="#start">Start</a></li></ul></section><section><h2>On GitHub</h2><ul><li><a href="https://github.com/NJ-Burrito/NJ-Crew">Source code</a></li><li><a href="https://github.com/NJ-Burrito/NJ-Crew/blob/main/docs/evidence.md">The research</a></li><li><a href="https://github.com/NJ-Burrito/NJ-Crew/blob/main/LICENSE">MIT licence</a></li></ul></section><section class="wide-col"><h2>More tools by Nader</h2><ul class="kins"><li><a class="kin" href="https://nj-burrito.github.io/NJ-Aris/"><img src="@UP@kin/aris.svg" alt="" width="44" height="44" loading="lazy"><span><b>NJ-Aris</b><small>Requirements to ARIS workflows</small></span></a></li><li><a class="kin" href="https://nj-burrito.github.io/NJ-UXmaxing/"><img src="@UP@kin/ux.svg" alt="" width="44" height="44" loading="lazy"><span><b>NJ-UXmaxing</b><small>UX work with AI agents</small></span></a></li><li><a class="kin" href="https://nj-burrito.github.io/NJ-QA/"><img src="@UP@kin/qa.svg" alt="" width="44" height="44" loading="lazy"><span><b>NJ-QA</b><small>Checks what was called fixed</small></span></a></li></ul></section></div>\n<div class="sign"><nj-signature></nj-signature><p><a href="https://nj-burrito.github.io/">Made by Nader Alzghoul in Amman</a><a href="https://nj-burrito.github.io/#tools">All his tools</a><a href="#main">Back to the top</a></p></div></footer>', 'ar': '<footer class="fin"><div class="scene-end" aria-hidden="true"><img class="sky" src="@UP@art/lock.webp" alt="" width="1536" height="1024" loading="lazy"><span class="home-boat"><span class="mini"><img src="@UP@art/boat.webp" alt="" width="1474" height="290" loading="lazy"><img class="a" src="@UP@art/r1.webp" alt="" width="360" height="376" loading="lazy"><img class="b" src="@UP@art/r2.webp" alt="" width="381" height="367" loading="lazy"><img class="c" src="@UP@art/r3.webp" alt="" width="346" height="376" loading="lazy"><img class="f" src="@UP@art/boat.webp" alt="" width="1474" height="290" loading="lazy"></span></span></div>\n<div class="last"><p class="line">والآن، القرار لك.</p><a class="go" href="#start">ابدأ برسالة واحدة</a></div>\n<div class="cols"><section><h2>في هذه الصفحة</h2><ul><li><a href="#one">واحد أم فريق</a></li><li><a href="#rules">القواعد</a></li><li><a href="#start">ابدأ</a></li></ul></section><section><h2>على GitHub</h2><ul><li><a href="https://github.com/NJ-Burrito/NJ-Crew">المصدر</a></li><li><a href="https://github.com/NJ-Burrito/NJ-Crew/blob/main/docs/evidence.md">الأبحاث</a></li><li><a href="https://github.com/NJ-Burrito/NJ-Crew/blob/main/LICENSE">رخصة MIT</a></li></ul></section><section class="wide-col"><h2>أدوات أخرى من نادر</h2><ul class="kins"><li><a class="kin" href="https://nj-burrito.github.io/NJ-Aris/ar/"><img src="@UP@kin/aris.svg" alt="" width="44" height="44" loading="lazy"><span><b>NJ-Aris</b><small>من المتطلبات إلى مخططات ARIS</small></span></a></li><li><a class="kin" href="https://nj-burrito.github.io/NJ-UXmaxing/ar/"><img src="@UP@kin/ux.svg" alt="" width="44" height="44" loading="lazy"><span><b>NJ-UXmaxing</b><small>تجربة المستخدم مع الوكلاء</small></span></a></li><li><a class="kin" href="https://nj-burrito.github.io/NJ-QA/ar/"><img src="@UP@kin/qa.svg" alt="" width="44" height="44" loading="lazy"><span><b>NJ-QA</b><small>يفحص ما قيل إنه أُصلح</small></span></a></li></ul></section></div>\n<div class="sign"><nj-signature></nj-signature><p><a href="https://nj-burrito.github.io/ar/">صنعها نادر الزغول في عمّان</a><a href="https://nj-burrito.github.io/ar/#tools">كل أدواته</a><a href="#main">إلى الأعلى</a></p></div></footer>'}
+
+
 def gate_answers() -> list:
     """Run the real report gate on all 32 combinations. Bit i set = switch i on."""
     ex = ROOT / 'examples'
@@ -213,10 +218,7 @@ def page(lang: str, answers: list) -> str:
 </head>
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>
-<header class="top">
-<a class="logo" href="#main" aria-label="NJ-Crew"><img src="{up}logo/lockup-dark.svg" alt="NJ-Crew" width="178" height="48"></a>
-<nav>{nav}<a class="lang" href="{other_href}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{e(t['other'])}</a></nav>
-</header>
+{HEADER[lang].replace('@UP@', up)}
 <main id="main">
 <section class="hero">
 <div class="say"><h1><span>{e(t['h1'][0])}</span> <span>{e(t['h1'][1])}</span></h1>
@@ -244,7 +246,7 @@ def page(lang: str, answers: list) -> str:
 <ol>
 {items}</ol>
 </div></section>
-<section id="start" class="start"><div class="in"><div class="coat" aria-hidden="true"><img src="{up}art/lead.webp" alt="" width="363" height="661" loading="lazy"><img class="w" src="{up}art/arm.webp" alt="" width="333" height="285" loading="lazy"></div>
+<section id="start" class="start"><div class="in"><div class="coat" aria-hidden="true"><img class="w" src="{up}art/arm.webp" alt="" width="333" height="285" loading="lazy"><img src="{up}art/lead.webp" alt="" width="363" height="661" loading="lazy"></div>
 <div><h2>{e(t['start_h'])}</h2><p class="lead">{e(t['start_p'])}</p>
 <div class="prompt"><p id="prompt">{e(t['prompt']).replace(REPO, f'<bdi>{REPO}</bdi>')}</p><button type="button" id="copy">{e(t['copy'])}</button></div></div>
 <div><h3>{e(t['own_h'])}</h3><p>{e(t['own_p'])}</p>
@@ -255,10 +257,7 @@ python tools/crew_check.py plan examples/run --manifest examples/crew.example.js
 <ul class="more">{more}</ul>
 </div></section>
 </main>
-<footer><div class="in">
-<a class="sig" href="https://nj-burrito.github.io/{'ar/' if lang == 'ar' else ''}"><span>{e(t['by'])} {e(t['name'])}</span></a><nj-signature></nj-signature>
-<p><a href="{REPO}">{e(t['src'])}</a><a href="https://nj-burrito.github.io/{'ar/' if lang == 'ar' else ''}#projects">{e(t['tools'])}</a><a href="https://nj-burrito.github.io/NJ-Font/">{e(t['font'])}</a></p>
-</div></footer>
+{FOOTER[lang].replace('@UP@', up)}
 <script type="application/json" id="data">{data}</script>
 </body>
 </html>
