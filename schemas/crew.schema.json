@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nj-crew/crew.schema.json",
+  "title": "NJ-Crew manifest",
+  "type": "object",
+  "required": [
+    "name",
+    "system_of_record",
+    "verdicts",
+    "human_gates",
+    "caps",
+    "gates",
+    "roles",
+    "stages"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "system_of_record": {
+      "type": "string"
+    },
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "human_gates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "caps": {
+      "type": "object",
+      "required": [
+        "max_packages_parallel",
+        "max_agents_per_item",
+        "max_sendbacks",
+        "max_lease_min",
+        "budget_warn",
+        "budget_stop"
+      ],
+      "additionalProperties": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "estimate": {
+      "type": "object",
+      "properties": {
+        "setup": {
+          "type": "number"
+        },
+        "per": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "lease_factor": {
+          "type": "number"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "command",
+          "before"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "command": {
+            "type": "string"
+          },
+          "before": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "function",
+          "tier",
+          "tools",
+          "never",
+          "output"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "function": {
+            "enum": [
+              "orchestrator",
+              "advisor",
+              "judgement",
+              "mechanical",
+              "verifier",
+              "drafter",
+              "monitor"
+            ]
+          },
+          "tier": {
+            "enum": [
+              "top",
+              "mid",
+              "small",
+              "script"
+            ]
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "read",
+                "write",
+                "shell",
+                "web",
+                "spawn"
+              ]
+            },
+            "description": "spawn: orchestrators only"
+          },
+          "writes_record": {
+            "type": "boolean",
+            "description": "exactly one role, an orchestrator, may be true"
+          },
+          "never": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "output": {
+            "type": "string",
+            "description": "must be a declared stage file"
+          },
+          "lease_min": {
+            "type": "number"
+          },
+          "on_demand": {
+            "type": "boolean",
+            "description": "default off; only the owner switches it on"
+          }
+        }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "writer",
+          "readers"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "writer": {
+            "type": "string"
+          },
+          "readers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    }
+  },
+  "description": "Cross-field rules (one record writer, a verifier exists, outputs are stage files, warn < stop) are checked by tools/crew_check.py manifest."
+}

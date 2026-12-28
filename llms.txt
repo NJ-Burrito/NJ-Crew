@@ -1,0 +1,25 @@
+# NJ-Crew
+
+> A method for running crews of AI agents (roles, assignment, parallel waves, gates as code, a verifier, a human gate, file checkpoints, a learning loop), for any model provider, framework or local model, and any kind of work. Includes a stdlib Python checker.
+>
+> Website: https://nj-burrito.github.io/NJ-Crew/
+
+## For agents
+- [AGENTS.md](AGENTS.md): hard rules, the orchestrator algorithm, worker / verifier / drafter procedures, file contracts
+- [rules.json](rules.json): the 14 rules with why, gate and evidence ids
+- [schemas/](schemas/): JSON Schemas for crew.json, items, outcomes, plan, reports, lessons
+- [tools/crew_check.py](tools/crew_check.py): manifest, plan, estimate, report, watch, claim, release, lesson; --selftest
+
+## Method
+- [docs/method.md](docs/method.md): the 14 rules and what was dropped
+- [docs/adapting.md](docs/adapting.md): six-question worksheet for any kind of work
+- [docs/supervising.md](docs/supervising.md): briefs, the four checks, estimates
+- [docs/panels.md](docs/panels.md): planning panel, adversarial pass, the vote, build crews
+- [docs/gates.md](docs/gates.md): diff gate, live hook, checks by moment
+- [docs/porting.md](docs/porting.md): primitives and framework support
+- [docs/evidence.md](docs/evidence.md): research for and against, with sources
+- [docs/field-notes.md](docs/field-notes.md): dated failures and the rules they produced
+
+## Templates
+- [templates/](templates/): role card, brief, report, wall, hand-off, run folder, panel, adversarial pass, contract
+- [examples/](examples/): a manifest and a run that pass every gate

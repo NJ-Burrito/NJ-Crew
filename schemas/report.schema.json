@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nj-crew/report.schema.json",
+  "title": "Worker report",
+  "type": "object",
+  "required": [
+    "agent",
+    "items"
+  ],
+  "properties": {
+    "agent": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "verdict",
+          "seen",
+          "interpretation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "description": "one of the manifest's verdicts"
+          },
+          "seen": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interpretation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "paths inside the run folder; required unless verdict is blocked"
+          },
+          "reason": {
+            "type": "string",
+            "description": "required when verdict is blocked"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array"
+    },
+    "not_reached": {
+      "type": "array"
+    },
+    "unlisted_observations": {
+      "type": "array"
+    }
+  }
+}

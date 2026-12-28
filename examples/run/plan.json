@@ -1,0 +1,6 @@
+{
+  "lanes": [
+    {"id": "lane-1", "items": ["I-1", "I-2"], "work": {"setup_runs": 1, "step": 2, "output": 1}}
+  ],
+  "explorers": ["explore-1"]
+}

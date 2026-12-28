@@ -1,0 +1,59 @@
+{
+  "name": "example crew: one work package, two lanes",
+  "system_of_record": "the shared tracker or repository the work lands in",
+  "verdicts": ["done", "not-done", "blocked", "cannot-check"],
+  "human_gates": [
+    "the owner decides each finding before anything is filed",
+    "the owner approves a preview of every write exactly as it will land"
+  ],
+  "caps": {
+    "max_packages_parallel": 2,
+    "max_agents_per_item": 2,
+    "max_sendbacks": 1,
+    "max_lease_min": 45,
+    "budget_warn": 2000,
+    "budget_stop": 3000
+  },
+  "estimate": {
+    "setup": 5,
+    "per": {"setup_runs": 6, "step": 3, "item": 2, "output": 3, "human_wait": 4},
+    "lease_factor": 1.25, "min": 15, "max": 45
+  },
+  "gates": [
+    {"name": "manifest", "command": "python tools/crew_check.py manifest crew.json", "before": "any worker starts"},
+    {"name": "plan", "command": "python tools/crew_check.py plan run/ --manifest crew.json", "before": "any worker starts"},
+    {"name": "prove-the-path", "command": "one real end-to-end pass recorded in run/proof.md", "before": "the wave starts"},
+    {"name": "report", "command": "python tools/crew_check.py report <report> --manifest crew.json --items run/items.json", "before": "the lead reviews"},
+    {"name": "verifier", "command": "verifier writes run/verify.json bound to the review's hash", "before": "anything reaches the owner"}
+  ],
+  "roles": [
+    {"id": "lead", "function": "orchestrator", "tier": "top", "tools": ["read", "write", "shell", "spawn"],
+     "writes_record": true, "never": ["file anything the owner did not approve", "edit shared code while workers run"],
+     "output": "review.json", "lease_min": 240},
+    {"id": "advisor", "function": "advisor", "tier": "top", "tools": ["read"],
+     "never": ["run as a worker", "write files"], "output": "advice.md"},
+    {"id": "gatherer", "function": "mechanical", "tier": "small", "tools": ["read", "write", "shell"],
+     "never": ["change the system", "interpret findings"], "output": "facts.md", "lease_min": 30},
+    {"id": "worker", "function": "judgement", "tier": "mid", "tools": ["read", "write", "shell"],
+     "never": ["spawn", "write to the system of record", "work around a refusal"], "output": "reports/<lane>.json", "lease_min": 45},
+    {"id": "explorer", "function": "mechanical", "tier": "small", "tools": ["read", "write", "shell"],
+     "never": ["press irreversible actions", "report what a work item already lists"], "output": "explore/<name>.json", "lease_min": 30, "on_demand": true},
+    {"id": "verifier", "function": "verifier", "tier": "mid", "tools": ["read", "write"],
+     "never": ["change a verdict", "redo the work", "write outside verify/"], "output": "verify.json", "lease_min": 30},
+    {"id": "drafter", "function": "drafter", "tier": "mid", "tools": ["read", "write"],
+     "never": ["post, send or file", "decide what is a finding"], "output": "drafts/", "lease_min": 30},
+    {"id": "monitor", "function": "monitor", "tier": "script", "tools": ["read"],
+     "never": ["test", "edit", "message an agent"], "output": "status.md"}
+  ],
+  "stages": [
+    {"file": "advice.md", "writer": "advisor", "readers": ["lead"]},
+    {"file": "facts.md", "writer": "gatherer", "readers": ["lead", "worker", "explorer"]},
+    {"file": "plan.json", "writer": "lead", "readers": ["worker", "explorer", "monitor"]},
+    {"file": "reports/<lane>.json", "writer": "worker", "readers": ["lead"]},
+    {"file": "explore/<name>.json", "writer": "explorer", "readers": ["lead"]},
+    {"file": "review.json", "writer": "lead", "readers": ["verifier", "human"]},
+    {"file": "verify.json", "writer": "verifier", "readers": ["lead", "human"]},
+    {"file": "drafts/", "writer": "drafter", "readers": ["human", "lead"]},
+    {"file": "status.md", "writer": "monitor", "readers": ["human"]}
+  ]
+}

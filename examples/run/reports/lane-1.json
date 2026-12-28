@@ -1,0 +1,9 @@
+{
+  "agent": "worker lane-1",
+  "items": [
+    {"id": "I-1", "verdict": "done", "seen": "the list shows the new value after save",
+     "interpretation": "the change reaches the list view", "evidence": ["evidence/I-1-list-view.md"]},
+    {"id": "I-2", "verdict": "done", "seen": "the save call returns the new value",
+     "interpretation": "the server stores it, not only the screen", "evidence": ["evidence/I-2-save-reply.md"]}
+  ]
+}

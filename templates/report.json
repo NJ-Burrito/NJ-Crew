@@ -1,0 +1,15 @@
+{
+  "agent": "<role> <lane>",
+  "items": [
+    {
+      "id": "<id from items.json, never renamed>",
+      "verdict": "<one of the manifest's verdicts>",
+      "seen": "<what was observed, plainly>",
+      "interpretation": "<what it means for the item>",
+      "evidence": ["evidence/<file inside the run folder>"],
+      "reason": "<only for blocked: what stopped it>"
+    }
+  ],
+  "not_reached": [],
+  "unlisted_observations": []
+}

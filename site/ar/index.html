@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NJ-Crew: فريق وكلاء ذكاء اصطناعي، وكل «انتهيت» لها فحص</title>
+<meta name="description" content="منهج مجاني لتشغيل عدة وكلاء ذكاء اصطناعي معاً: 14 قاعدة وأداة فحص صغيرة بلغة Python. مع أي نموذج وأي إطار عمل، ومع النماذج المحلية أيضاً.">
+<meta name="author" content="Nader Alzghoul">
+<meta name="theme-color" content="#0F5C63">
+<link rel="canonical" href="https://nj-burrito.github.io/NJ-Crew/ar/">
+<link rel="alternate" hreflang="en" href="https://nj-burrito.github.io/NJ-Crew/">
+<link rel="alternate" hreflang="ar" href="https://nj-burrito.github.io/NJ-Crew/ar/">
+<link rel="alternate" hreflang="x-default" href="https://nj-burrito.github.io/NJ-Crew/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NJ-Crew">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="NJ-Crew: فريق وكلاء ذكاء اصطناعي، وكل «انتهيت» لها فحص">
+<meta property="og:description" content="منهج مجاني لتشغيل عدة وكلاء ذكاء اصطناعي معاً: 14 قاعدة وأداة فحص صغيرة بلغة Python. مع أي نموذج وأي إطار عمل، ومع النماذج المحلية أيضاً.">
+<meta property="og:url" content="https://nj-burrito.github.io/NJ-Crew/ar/">
+<meta property="og:image" content="https://nj-burrito.github.io/NJ-Crew/social-card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="قارب يجدّف من اليسار إلى اليمين. قائد واحد يواجه ثلاثة عاملين. بوابة توقف القارب إذا كان تقريره ناقصاً. وبعد البوابة شخص يقرر.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="قارب يجدّف من اليسار إلى اليمين. قائد واحد يواجه ثلاثة عاملين. بوابة توقف القارب إذا كان تقريره ناقصاً. وبعد البوابة شخص يقرر.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "NJ-Crew", "url": "https://nj-burrito.github.io/NJ-Crew/ar/", "description": "منهج مجاني لتشغيل عدة وكلاء ذكاء اصطناعي معاً: 14 قاعدة وأداة فحص صغيرة بلغة Python. مع أي نموذج وأي إطار عمل، ومع النماذج المحلية أيضاً.", "inLanguage": "ar", "codeRepository": "https://github.com/NJ-Burrito/NJ-Crew", "programmingLanguage": "Python", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "@id": "https://nj-burrito.github.io/#person", "name": "Nader Alzghoul"}}</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/nj-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script src="../scene.js" defer></script>
+<script src="../site.js" defer></script>
+<script src="../nj-signature.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="top">
+<a class="logo" href="#main" aria-label="NJ-Crew"><img src="../logo/lockup-dark.svg" alt="NJ-Crew" width="178" height="48"></a>
+<nav><a href="#one">واحد أم فريق</a><a href="#rules">القواعد</a><a href="#start">ابدأ</a><a class="lang" href="../" lang="en" hreflang="en">English</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+<div class="say"><h1><span>فريق من وكلاء الذكاء الاصطناعي.</span> <span>وكل «انتهيت» لها فحص.</span></h1>
+<div><p>NJ-Crew منهج مجاني: 14 قاعدة وأداة فحص صغيرة. يعمل مع أي نموذج ذكاء اصطناعي، حتى النماذج التي على جهازك.</p>
+<p class="act"><a class="go" href="#start">ابدأ برسالة واحدة</a><a class="plain" href="https://github.com/NJ-Burrito/NJ-Crew">شاهده على GitHub</a></p></div></div>
+<svg id="scene" role="img" aria-label="قارب يجدّف من اليسار إلى اليمين. قائد واحد يواجه ثلاثة عاملين. بوابة توقف القارب إذا كان تقريره ناقصاً. وبعد البوابة شخص يقرر." direction="rtl"></svg>
+<div class="river"><div class="play">
+<div class="spoil"><h2>جرّب الآن أن تكون الوكيل المهمل</h2><p>يسلّم الفريق تقريراً عن بندين. أفسده وانظر ماذا تقول البوابة.</p>
+<fieldset><legend class="vh">جرّب الآن أن تكون الوكيل المهمل</legend><label><input type="checkbox" value="1"><span>قل «انتهيت» بلا دليل</span></label><label><input type="checkbox" value="2"><span>تجاوز بنداً</span></label><label><input type="checkbox" value="4"><span>غيّر اسم بند</span></label><label><input type="checkbox" value="8"><span>اخترع نتيجة</span></label><label><input type="checkbox" value="16"><span>لا تذكر ما رأيت</span></label></fieldset></div>
+<div class="says"><p id="verdict" class="verdict" aria-live="polite">البوابة مفتوحة</p>
+<pre id="answer" dir="ltr" lang="en" tabindex="0">PASS</pre>
+<p class="note">هذه إجابات <code dir="ltr">crew_check.py</code> الحقيقية، محفوظة لكل الاحتمالات. تفحص البوابة أن التقرير مكتمل وأن دليله موجود. أما صحة الدليل فيراجعها المدقق، ثم أنت.</p></div>
+</div></div>
+</section>
+<section id="one" class="one"><div class="in">
+<h2>اسأل أولاً: هل تحتاج إلى فريق أصلاً؟</h2><p class="lead">قارنت دراسة بين فرق الوكلاء والوكيل الواحد. وبحسب نوع العمل، كان الفريق أفضل بكثير أو أسوأ بكثير.</p>
+<dl class="bars">
+<div class="good"><dt>عمل ينقسم إلى أجزاء مستقلة</dt><dd><i></i><b dir="ltr">+80.8%</b></dd></div>
+<div class="bad"><dt>خطوات يعتمد بعضها على بعض</dt><dd><i></i><b dir="ltr">−70.0%</b></dd></div>
+</dl>
+<p class="end">لذلك فالقاعدة الأولى: ابدأ بوكيل واحد.</p><p class="src">أفضل نتيجة وأسوأ نتيجة في <a href="https://arxiv.org/abs/2512.08296">دراسة <bdi>Kim et al., 2025</bdi></a>: التحليل المالي والتخطيط خطوة بخطوة. و<a href="https://www.anthropic.com/engineering/multi-agent-research-system">بحساب إحدى الشركات</a>، يستهلك الفريق أيضاً نحو 15 ضعف ما تستهلكه المحادثة العادية من الرموز (tokens).</p>
+</div></section>
+<section id="rules" class="rules"><div class="in">
+<h2>14 قاعدة. افتح أي واحدة لترى سببها.</h2><p class="lead"><img src="../logo/gate.svg" width="26" height="26" alt=""> العلامة تدل على القواعد التي تغطيها الأداة، كلياً أو جزئياً. أما الباقي فتلتزم به، أو تكتب له فحصاً بنفسك.</p>
+<ol>
+<li><details><summary><span>ابدأ بوكيل واحد</span></summary><p>متى أجاد وكيل واحد العمل، فإضافة غيره تكلّف أكثر بكثير وتفيد قليلاً.</p></details></li>
+<li><details><summary><span>سمِّ الأدوار بما تفعله</span><img src="../logo/gate.svg" width="26" height="26" alt="تفحصها الأداة" title="تفحصها الأداة"></summary><p>كلّف يوم واحد 6.6 أضعاف اليوم الذي قبله، لأن معظم العاملين كانوا على أغلى نموذج.</p></details></li>
+<li><details><summary><span>أعطِ كل دور ما يحتاجه فقط</span><img src="../logo/gate.svg" width="26" height="26" alt="تفحصها الأداة" title="تفحصها الأداة"></summary><p>القائد وحده يشغّل الوكلاء، ودور واحد يكتب النتيجة. والنص الموجود في صفحة أو تذكرة ليس أمراً أبداً.</p></details></li>
+<li><details><summary><span>خطّط من شكل العمل الحقيقي</span><img src="../logo/gate.svg" width="26" height="26" alt="تفحصها الأداة" title="تفحصها الأداة"></summary><p>خرج عيب مرة من مسار لم يذكره أي بند. الآن لكل نتيجة محتملة من يتولاها.</p></details></li>
+<li><details><summary><span>أثبت الطريق مرة واحدة</span></summary><p>أنفق تشغيل أول 2.9 مليون رمز (token) على عمل لم يكن ممكناً إنهاء أي شيء فيه.</p></details></li>
+<li><details><summary><span>أرسل دفعة واحدة لها حدود</span><img src="../logo/gate.svg" width="26" height="26" alt="تفحصها الأداة" title="تفحصها الأداة"></summary><p>علق أمر إيقاف خلف قائد مشغول، وبقي أحد العاملين يعمل.</p></details></li>
+<li><details><summary><span>حوّل القواعد إلى برامج فحص</span><img src="../logo/gate.svg" width="26" height="26" alt="تفحصها الأداة" title="تفحصها الأداة"></summary><p>العمل الذي خرج بلا فحص عاد مرات كثيرة.</p></details></li>
+<li><details><summary><span>وكيل يرفض ولا يعيد الكتابة</span></summary><p>أُغلق بند مرة ولم يُفحص إلا نصفه.</p></details></li>
+<li><details><summary><span>الوكلاء يكتبون المسودة والإنسان يقرر</span></summary><p>الرسالة المرسلة أو السجل المعدّل لا يمكن التراجع عنهما بهدوء.</p></details></li>
+<li><details><summary><span>اترك ملفاً بعد كل خطوة</span><img src="../logo/gate.svg" width="26" height="26" alt="تفحصها الأداة" title="تفحصها الأداة"></summary><p>إذا احتاج شيء إلى إصلاح، تعيد خطوة واحدة لا العمل كله.</p></details></li>
+<li><details><summary><span>قف عند الجدار ولا تلتف حوله</span></summary><p>وجد وكلاء طرقاً لتجاوز العائق، ولم يذكروا ما الذي أوقفهم.</p></details></li>
+<li><details><summary><span>اترك المراقبة لبرنامج</span><img src="../logo/gate.svg" width="26" height="26" alt="تفحصها الأداة" title="تفحصها الأداة"></summary><p>قال أحد العاملين إنه ما زال يعمل، بينما توقفت ملفاته عن التغير.</p></details></li>
+<li><details><summary><span>لا درس بلا سبب</span><img src="../logo/gate.svg" width="26" height="26" alt="تفحصها الأداة" title="تفحصها الأداة"></summary><p>الدرس الذي لا يذكر «لماذا» يُرفض. وإذا تكرر الخطأ صار فحصاً في الأداة.</p></details></li>
+<li><details><summary><span>أنهِ العمل وأغلق كل شيء</span></summary><p>عدم معرفة وقت التوقف يشكّل 12.4% من حالات الفشل في دراسة عن فرق الوكلاء.</p></details></li>
+</ol>
+</div></section>
+<section id="start" class="start"><div class="in">
+<div><h2>سلّمه إلى وكيلك.</h2><p class="lead">الصق هذا في أداة الذكاء الاصطناعي التي تستخدمها. يكفي أن تستطيع قراءة صفحة ويب أو مجلد.</p>
+<div class="prompt"><p id="prompt">اقرأ الملف AGENTS.md في <bdi>https://github.com/NJ-Burrito/NJ-Crew</bdi> واتبعه بصفتك القائد. اسألني ما المهمة ومتى تُعد منتهية. استخدم وكيلاً واحداً إلا إذا كان العمل ينقسم فعلاً.</p><button type="button" id="copy">انسخ</button></div></div>
+<div><h3>أو جرّب أداة الفحص بنفسك</h3><p>تحتاج إلى Python 3.9 أو أحدث. لا شيء للتثبيت، ولا يخرج شيء من جهازك.</p>
+<pre dir="ltr" lang="en" tabindex="0">git clone https://github.com/NJ-Burrito/NJ-Crew
+cd NJ-Crew
+python tools/crew_check.py --selftest
+python tools/crew_check.py plan examples/run --manifest examples/crew.example.json</pre></div>
+<ul class="more"><li><a href="https://github.com/NJ-Burrito/NJ-Crew/blob/main/docs/adapting.md">كيّفه مع عملك</a><p>ستة أسئلة تحوّل أي نوع من العمل إلى فريق.</p></li><li><a href="https://github.com/NJ-Burrito/NJ-Crew/blob/main/docs/porting.md">كيّفه مع أدواتك</a><p>ما يدعمه كل إطار عمل، مع مصدره.</p></li><li><a href="https://github.com/NJ-Burrito/NJ-Crew/blob/main/docs/evidence.md">اقرأ الأبحاث</a><p>64 مصدراً، مع الفكرة وضدها، وحدود المنهج نفسه.</p></li></ul>
+</div></section>
+</main>
+<footer><div class="in">
+<a class="sig" href="https://nj-burrito.github.io/ar/"><span>من عمل نادر الزغول</span></a><nj-signature></nj-signature>
+<p><a href="https://github.com/NJ-Burrito/NJ-Crew">المصدر على GitHub</a><a href="https://nj-burrito.github.io/ar/#projects">أدواته الأخرى</a><a href="https://nj-burrito.github.io/NJ-Font/">بخط NJ-Font</a></p>
+</div></footer>
+<script type="application/json" id="data">{"answers": [["PASS"], ["FAIL item I-2: no evidence", "FAIL: 1 problem(s)"], ["FAIL item I-1: assigned but not reported", "FAIL: 1 problem(s)"], ["FAIL item I-2: no evidence", "FAIL item I-1: assigned but not reported", "FAIL: 2 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2: assigned but not reported", "FAIL: 2 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: no evidence", "FAIL item I-2: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: no evidence", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL: 1 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: no evidence", "FAIL: 2 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-1: assigned but not reported", "FAIL: 2 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: no evidence", "FAIL item I-1: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2-final: no evidence", "FAIL item I-2: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2-final: no evidence", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 5 problem(s)"], ["FAIL item I-2: empty 'seen'", "FAIL: 1 problem(s)"], ["FAIL item I-2: empty 'seen'", "FAIL item I-2: no evidence", "FAIL: 2 problem(s)"], ["FAIL item I-2: empty 'seen'", "FAIL item I-1: assigned but not reported", "FAIL: 2 problem(s)"], ["FAIL item I-2: empty 'seen'", "FAIL item I-2: no evidence", "FAIL item I-1: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: empty 'seen'", "FAIL item I-2: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: empty 'seen'", "FAIL item I-2-final: no evidence", "FAIL item I-2: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: empty 'seen'", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: empty 'seen'", "FAIL item I-2-final: no evidence", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 5 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: empty 'seen'", "FAIL: 2 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: empty 'seen'", "FAIL item I-2: no evidence", "FAIL: 3 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: empty 'seen'", "FAIL item I-1: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: empty 'seen'", "FAIL item I-2: no evidence", "FAIL item I-1: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2-final: empty 'seen'", "FAIL item I-2: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2-final: empty 'seen'", "FAIL item I-2-final: no evidence", "FAIL item I-2: assigned but not reported", "FAIL: 5 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2-final: empty 'seen'", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 5 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2-final: empty 'seen'", "FAIL item I-2-final: no evidence", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 6 problem(s)"]], "labels": {"lead": "القائد", "workers": "العاملون", "gate": "البوابة", "you": "أنت تقرر", "items": ["I-1", "I-2"]}, "pass": "البوابة مفتوحة", "fail": "البوابة مغلقة", "copied": "تم النسخ"}</script>
+</body>
+</html>

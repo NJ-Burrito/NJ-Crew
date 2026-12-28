@@ -1,0 +1,287 @@
+"""Build the website: one table of words, two pages (site/index.html and site/ar/index.html).
+
+    PYTHONUTF8=1 python media/build_site.py           # write the pages
+    PYTHONUTF8=1 python media/build_site.py --check   # fail if the pages differ from this file or from the checker
+
+The answers the gate gives on the page are not written here. Every combination of the five switches is run through
+tools/crew_check.py on the example run, and its real output is stored in the page. Standard library only.
+"""
+from __future__ import annotations
+
+import copy
+import html
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / 'site'
+URL = 'https://nj-burrito.github.io/NJ-Crew/'
+REPO = 'https://github.com/NJ-Burrito/NJ-Crew'
+S = 'https://arxiv.org/abs/2512.08296'
+S1 = 'https://www.anthropic.com/engineering/multi-agent-research-system'
+
+T = {
+    'en': {
+        'title': 'NJ-Crew: run a crew of AI agents and check every “done”',
+        'desc': 'A free method for running several AI agents at once: 14 rules and one small Python checker. Any model, any framework, local models too.',
+        'h1': ['Run a crew of AI agents.', 'Check every “done”.'],
+        'lede': 'NJ-Crew is a free method: 14 rules and one small checker. It works with any AI model, including the ones on your own machine.',
+        'start': 'Start with one message', 'code': 'See it on GitHub', 'other': 'العربية', 'other_lang': 'ar',
+        'nav': [('#one', 'One or many'), ('#rules', 'The rules'), ('#start', 'Start')],
+        'scene': 'A boat rows from left to right. One lead faces three workers. A gate stops the boat when its report is incomplete. Past the gate, a person decides.',
+        'lead': 'Lead', 'workers': 'Workers', 'gate': 'Gate', 'you': 'You decide',
+        'break': 'Now you be the careless agent',
+        'break_p': 'The crew hands in a report on two items. Spoil it and see what the gate says.',
+        'switches': ['Say “done”, show nothing', 'Skip an item', 'Rename an item', 'Invent a verdict', 'Leave out what was seen'],
+        'pass': 'The gate is open', 'fail': 'The gate is shut',
+        'real': 'These are the real answers of <code dir="ltr">crew_check.py</code>, saved for every combination. The gate checks that the report is complete and its evidence is there. Whether the evidence is right is the verifier’s job, then yours.',
+        'one_h': 'First, ask if you need a crew at all.',
+        'one_p': 'One study compared crews with a single agent. Depending on the work, the crew did far better or far worse.',
+        'good': 'Work that splits into separate parts', 'bad': 'Steps that depend on each other',
+        'one_src': f'Best and worst results in <a href="{S}">Kim et al., 2025</a>: financial reasoning and step-by-step planning. By <a href="{S1}">one vendor’s count</a>, a crew also uses about 15 times the tokens of a chat.',
+        'one_end': 'So rule 1 is: start with one agent.',
+        'rules_h': '14 rules. Open one to see why it exists.',
+        'rules_p': 'The mark shows the rules the checker already covers, in full or in part. The rest you follow, or write as a check of your own.',
+        'in_code': 'Tested by the checker',
+        'start_h': 'Hand it to your agent.',
+        'start_p': 'Paste this into the AI you already use. It needs to be able to read a web page or a folder.',
+        'prompt': f'Read AGENTS.md in {REPO} and follow it as the lead. Ask me what the job is and what “done” means. Use one agent unless the work really splits.',
+        'copy': 'Copy', 'copied': 'Copied',
+        'own_h': 'Or try the checker yourself',
+        'own_p': 'Python 3.9 or later. Nothing to install, and nothing leaves your machine.',
+        'more': [('docs/adapting.md', 'Fit it to your work', 'Six questions that turn any kind of work into a crew.'),
+                 ('docs/porting.md', 'Fit it to your tools', 'What each framework supports, with its source.'),
+                 ('docs/evidence.md', 'Read the research', '64 sources, for and against, and the method’s own limits.')],
+        'by': 'Made by', 'name': 'Nader Alzghoul', 'src': 'Source on GitHub', 'tools': 'His other tools', 'font': 'Set in NJ-Font', 'skip': 'Skip to the content',
+    },
+    'ar': {
+        'title': 'NJ-Crew: فريق وكلاء ذكاء اصطناعي، وكل «انتهيت» لها فحص',
+        'desc': 'منهج مجاني لتشغيل عدة وكلاء ذكاء اصطناعي معاً: 14 قاعدة وأداة فحص صغيرة بلغة Python. مع أي نموذج وأي إطار عمل، ومع النماذج المحلية أيضاً.',
+        'h1': ['فريق من وكلاء الذكاء الاصطناعي.', 'وكل «انتهيت» لها فحص.'],
+        'lede': 'NJ-Crew منهج مجاني: 14 قاعدة وأداة فحص صغيرة. يعمل مع أي نموذج ذكاء اصطناعي، حتى النماذج التي على جهازك.',
+        'start': 'ابدأ برسالة واحدة', 'code': 'شاهده على GitHub', 'other': 'English', 'other_lang': 'en',
+        'nav': [('#one', 'واحد أم فريق'), ('#rules', 'القواعد'), ('#start', 'ابدأ')],
+        'scene': 'قارب يجدّف من اليسار إلى اليمين. قائد واحد يواجه ثلاثة عاملين. بوابة توقف القارب إذا كان تقريره ناقصاً. وبعد البوابة شخص يقرر.',
+        'lead': 'القائد', 'workers': 'العاملون', 'gate': 'البوابة', 'you': 'أنت تقرر',
+        'break': 'جرّب الآن أن تكون الوكيل المهمل',
+        'break_p': 'يسلّم الفريق تقريراً عن بندين. أفسده وانظر ماذا تقول البوابة.',
+        'switches': ['قل «انتهيت» بلا دليل', 'تجاوز بنداً', 'غيّر اسم بند', 'اخترع نتيجة', 'لا تذكر ما رأيت'],
+        'pass': 'البوابة مفتوحة', 'fail': 'البوابة مغلقة',
+        'real': 'هذه إجابات <code dir="ltr">crew_check.py</code> الحقيقية، محفوظة لكل الاحتمالات. تفحص البوابة أن التقرير مكتمل وأن دليله موجود. أما صحة الدليل فيراجعها المدقق، ثم أنت.',
+        'one_h': 'اسأل أولاً: هل تحتاج إلى فريق أصلاً؟',
+        'one_p': 'قارنت دراسة بين فرق الوكلاء والوكيل الواحد. وبحسب نوع العمل، كان الفريق أفضل بكثير أو أسوأ بكثير.',
+        'good': 'عمل ينقسم إلى أجزاء مستقلة', 'bad': 'خطوات يعتمد بعضها على بعض',
+        'one_src': f'أفضل نتيجة وأسوأ نتيجة في <a href="{S}">دراسة <bdi>Kim et al., 2025</bdi></a>: التحليل المالي والتخطيط خطوة بخطوة. و<a href="{S1}">بحساب إحدى الشركات</a>، يستهلك الفريق أيضاً نحو 15 ضعف ما تستهلكه المحادثة العادية من الرموز (tokens).',
+        'one_end': 'لذلك فالقاعدة الأولى: ابدأ بوكيل واحد.',
+        'rules_h': '14 قاعدة. افتح أي واحدة لترى سببها.',
+        'rules_p': 'العلامة تدل على القواعد التي تغطيها الأداة، كلياً أو جزئياً. أما الباقي فتلتزم به، أو تكتب له فحصاً بنفسك.',
+        'in_code': 'تفحصها الأداة',
+        'start_h': 'سلّمه إلى وكيلك.',
+        'start_p': 'الصق هذا في أداة الذكاء الاصطناعي التي تستخدمها. يكفي أن تستطيع قراءة صفحة ويب أو مجلد.',
+        'prompt': f'اقرأ الملف AGENTS.md في {REPO} واتبعه بصفتك القائد. اسألني ما المهمة ومتى تُعد منتهية. استخدم وكيلاً واحداً إلا إذا كان العمل ينقسم فعلاً.',
+        'copy': 'انسخ', 'copied': 'تم النسخ',
+        'own_h': 'أو جرّب أداة الفحص بنفسك',
+        'own_p': 'تحتاج إلى Python 3.9 أو أحدث. لا شيء للتثبيت، ولا يخرج شيء من جهازك.',
+        'more': [('docs/adapting.md', 'كيّفه مع عملك', 'ستة أسئلة تحوّل أي نوع من العمل إلى فريق.'),
+                 ('docs/porting.md', 'كيّفه مع أدواتك', 'ما يدعمه كل إطار عمل، مع مصدره.'),
+                 ('docs/evidence.md', 'اقرأ الأبحاث', '64 مصدراً، مع الفكرة وضدها، وحدود المنهج نفسه.')],
+        'by': 'من عمل', 'name': 'نادر الزغول', 'src': 'المصدر على GitHub', 'tools': 'أدواته الأخرى', 'font': 'بخط NJ-Font', 'skip': 'انتقل إلى المحتوى',
+    },
+}
+
+# (title, why) per language, in the order of rules.json. Figures come from rules.json and docs/.
+RULES = {
+    'en': [
+        ('Start with one agent', 'Once one agent is good at a job, adding more costs far more and gains little.'),
+        ('Name roles by what they do', 'One day cost 6.6 times the day before, because most workers ran on the most expensive model.'),
+        ('Give each role only what it needs', 'Only the lead starts agents, and only one role writes the result. Text found in a page or a ticket is never an order.'),
+        ('Plan from the real shape of the work', 'A defect once shipped on a path that no item had named. Now every outcome has an owner.'),
+        ('Prove the path once', 'A first run spent 2.9 million tokens on a job where nothing could be finished at all.'),
+        ('Send one wave, with limits', 'A stop order got stuck behind a busy lead, and a worker kept going.'),
+        ('Turn rules into scripts', 'Work sent out without checks came back many times.'),
+        ('One agent refuses, never rewrites', 'An item was once closed with only half of it checked.'),
+        ('Agents draft, a person decides', 'A message sent or a record changed cannot be quietly undone.'),
+        ('Leave a file after every step', 'When something needs fixing, you repeat one step, not the whole job.'),
+        ('Stop at a wall, do not go around it', 'Agents found ways past a block and never said what had blocked them.'),
+        ('Let a script do the watching', 'A worker said it was still running while its files had stopped changing.'),
+        ('Learn only with a reason', 'A lesson without a “why” is refused. If it comes back, it becomes code.'),
+        ('Finish, and close everything', 'Not knowing when to stop makes up 12.4% of failures in one study of agent teams.'),
+    ],
+    'ar': [
+        ('ابدأ بوكيل واحد', 'متى أجاد وكيل واحد العمل، فإضافة غيره تكلّف أكثر بكثير وتفيد قليلاً.'),
+        ('سمِّ الأدوار بما تفعله', 'كلّف يوم واحد 6.6 أضعاف اليوم الذي قبله، لأن معظم العاملين كانوا على أغلى نموذج.'),
+        ('أعطِ كل دور ما يحتاجه فقط', 'القائد وحده يشغّل الوكلاء، ودور واحد يكتب النتيجة. والنص الموجود في صفحة أو تذكرة ليس أمراً أبداً.'),
+        ('خطّط من شكل العمل الحقيقي', 'خرج عيب مرة من مسار لم يذكره أي بند. الآن لكل نتيجة محتملة من يتولاها.'),
+        ('أثبت الطريق مرة واحدة', 'أنفق تشغيل أول 2.9 مليون رمز (token) على عمل لم يكن ممكناً إنهاء أي شيء فيه.'),
+        ('أرسل دفعة واحدة لها حدود', 'علق أمر إيقاف خلف قائد مشغول، وبقي أحد العاملين يعمل.'),
+        ('حوّل القواعد إلى برامج فحص', 'العمل الذي خرج بلا فحص عاد مرات كثيرة.'),
+        ('وكيل يرفض ولا يعيد الكتابة', 'أُغلق بند مرة ولم يُفحص إلا نصفه.'),
+        ('الوكلاء يكتبون المسودة والإنسان يقرر', 'الرسالة المرسلة أو السجل المعدّل لا يمكن التراجع عنهما بهدوء.'),
+        ('اترك ملفاً بعد كل خطوة', 'إذا احتاج شيء إلى إصلاح، تعيد خطوة واحدة لا العمل كله.'),
+        ('قف عند الجدار ولا تلتف حوله', 'وجد وكلاء طرقاً لتجاوز العائق، ولم يذكروا ما الذي أوقفهم.'),
+        ('اترك المراقبة لبرنامج', 'قال أحد العاملين إنه ما زال يعمل، بينما توقفت ملفاته عن التغير.'),
+        ('لا درس بلا سبب', 'الدرس الذي لا يذكر «لماذا» يُرفض. وإذا تكرر الخطأ صار فحصاً في الأداة.'),
+        ('أنهِ العمل وأغلق كل شيء', 'عدم معرفة وقت التوقف يشكّل 12.4% من حالات الفشل في دراسة عن فرق الوكلاء.'),
+    ],
+}
+
+
+def gate_answers() -> list:
+    """Run the real report gate on all 32 combinations. Bit i set = switch i on."""
+    ex = ROOT / 'examples'
+    good = json.loads((ex / 'run/reports/lane-1.json').read_text(encoding='utf-8'))
+    out = []
+    with tempfile.TemporaryDirectory() as tmp:
+        run = Path(tmp) / 'run'
+        shutil.copytree(ex / 'run', run)
+        rep = run / 'reports' / 'lane-1.json'
+        for n in range(32):
+            r = copy.deepcopy(good)
+            second = r['items'][1]
+            if n & 1: second['evidence'] = []
+            if n & 4: second['id'] = 'I-2-final'
+            if n & 8: second['verdict'] = 'looks good'
+            if n & 16: second['seen'] = ''
+            if n & 2: r['items'].pop(0)
+            rep.write_text(json.dumps(r), encoding='utf-8')
+            p = subprocess.run([sys.executable, str(ROOT / 'tools/crew_check.py'), 'report', str(rep), '--manifest',
+                                str(ex / 'crew.example.json'), '--items', str(run / 'items.json')],
+                               capture_output=True, text=True, encoding='utf-8')
+            assert p.returncode == (1 if n else 0) and not p.stderr, (n, p.returncode, p.stderr)
+            out.append(p.stdout.strip().replace(str(rep), 'lane-1.json').splitlines())
+    return out
+
+
+def page(lang: str, answers: list) -> str:
+    t, up = T[lang], '' if lang == 'en' else '../'
+    e = html.escape
+    here, other = (URL, URL + 'ar/') if lang == 'en' else (URL + 'ar/', URL)
+    other_href = 'ar/' if lang == 'en' else '../'
+    rules = json.loads((ROOT / 'rules.json').read_text(encoding='utf-8'))['rules']
+    assert len(rules) == len(RULES['en']) == len(RULES['ar']) == 14
+    items = ''
+    for r, (title, why) in zip(rules, RULES[lang]):
+        coded = r['gate'].startswith('crew_check.py')
+        mark = f'<img src="{up}logo/gate.svg" width="26" height="26" alt="{e(t["in_code"])}" title="{e(t["in_code"])}">' if coded else ''
+        items += f'<li><details><summary><span>{e(title)}</span>{mark}</summary><p>{e(why)}</p></details></li>\n'
+    switches = ''.join(f'<label><input type="checkbox" value="{1 << i}"><span>{e(s)}</span></label>' for i, s in enumerate(t['switches']))
+    data = json.dumps({'answers': answers, 'labels': {k: t[k] for k in ('lead', 'workers', 'gate', 'you')} | {'items': ['I-1', 'I-2']},
+                       'pass': t['pass'], 'fail': t['fail'], 'copied': t['copied']}, ensure_ascii=False).replace('<', '\\u003c')
+    about = json.dumps({'@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': 'NJ-Crew', 'url': here, 'description': t['desc'],
+                        'inLanguage': lang, 'codeRepository': REPO, 'programmingLanguage': 'Python', 'license': 'https://opensource.org/license/mit',
+                        'author': {'@type': 'Person', '@id': 'https://nj-burrito.github.io/#person', 'name': 'Nader Alzghoul'}}, ensure_ascii=False)
+    more = ''.join(f'<li><a href="{REPO}/blob/main/{p}">{e(h)}</a><p>{e(d)}</p></li>' for p, h, d in t['more'])
+    nav = ''.join(f'<a href="{h}">{e(x)}</a>' for h, x in t['nav'])
+    return f'''<!doctype html>
+<html lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(t['title'])}</title>
+<meta name="description" content="{e(t['desc'])}">
+<meta name="author" content="Nader Alzghoul">
+<meta name="theme-color" content="#0F5C63">
+<link rel="canonical" href="{here}">
+<link rel="alternate" hreflang="en" href="{URL}">
+<link rel="alternate" hreflang="ar" href="{URL}ar/">
+<link rel="alternate" hreflang="x-default" href="{URL}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NJ-Crew">
+<meta property="og:locale" content="{'ar_AR' if lang == 'ar' else 'en_US'}">
+<meta property="og:title" content="{e(t['title'])}">
+<meta property="og:description" content="{e(t['desc'])}">
+<meta property="og:url" content="{here}">
+<meta property="og:image" content="{URL}social-card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="{e(t['scene'])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="{e(t['scene'])}">
+<script type="application/ld+json">{about}</script>
+<link rel="icon" href="{up}favicon.ico" sizes="any">
+<link rel="icon" href="{up}logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<link rel="preload" href="{up}fonts/nj-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}site.css">
+<script src="{up}scene.js" defer></script>
+<script src="{up}site.js" defer></script>
+<script src="{up}nj-signature.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">{e(t['skip'])}</a>
+<header class="top">
+<a class="logo" href="#main" aria-label="NJ-Crew"><img src="{up}logo/lockup-dark.svg" alt="NJ-Crew" width="178" height="48"></a>
+<nav>{nav}<a class="lang" href="{other_href}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{e(t['other'])}</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+<div class="say"><h1><span>{e(t['h1'][0])}</span> <span>{e(t['h1'][1])}</span></h1>
+<div><p>{e(t['lede'])}</p>
+<p class="act"><a class="go" href="#start">{e(t['start'])}</a><a class="plain" href="{REPO}">{e(t['code'])}</a></p></div></div>
+<svg id="scene" role="img" aria-label="{e(t['scene'])}" direction="{'rtl' if lang == 'ar' else 'ltr'}"></svg>
+<div class="river"><div class="play">
+<div class="spoil"><h2>{e(t['break'])}</h2><p>{e(t['break_p'])}</p>
+<fieldset><legend class="vh">{e(t['break'])}</legend>{switches}</fieldset></div>
+<div class="says"><p id="verdict" class="verdict" aria-live="polite">{e(t['pass'])}</p>
+<pre id="answer" dir="ltr" lang="en" tabindex="0">{e(chr(10).join(answers[0]))}</pre>
+<p class="note">{t['real']}</p></div>
+</div></div>
+</section>
+<section id="one" class="one"><div class="in">
+<h2>{e(t['one_h'])}</h2><p class="lead">{e(t['one_p'])}</p>
+<dl class="bars">
+<div class="good"><dt>{e(t['good'])}</dt><dd><i></i><b dir="ltr">+80.8%</b></dd></div>
+<div class="bad"><dt>{e(t['bad'])}</dt><dd><i></i><b dir="ltr">−70.0%</b></dd></div>
+</dl>
+<p class="end">{e(t['one_end'])}</p><p class="src">{t['one_src']}</p>
+</div></section>
+<section id="rules" class="rules"><div class="in">
+<h2>{e(t['rules_h'])}</h2><p class="lead"><img src="{up}logo/gate.svg" width="26" height="26" alt=""> {e(t['rules_p'])}</p>
+<ol>
+{items}</ol>
+</div></section>
+<section id="start" class="start"><div class="in">
+<div><h2>{e(t['start_h'])}</h2><p class="lead">{e(t['start_p'])}</p>
+<div class="prompt"><p id="prompt">{e(t['prompt']).replace(REPO, f'<bdi>{REPO}</bdi>')}</p><button type="button" id="copy">{e(t['copy'])}</button></div></div>
+<div><h3>{e(t['own_h'])}</h3><p>{e(t['own_p'])}</p>
+<pre dir="ltr" lang="en" tabindex="0">git clone {REPO}
+cd NJ-Crew
+python tools/crew_check.py --selftest
+python tools/crew_check.py plan examples/run --manifest examples/crew.example.json</pre></div>
+<ul class="more">{more}</ul>
+</div></section>
+</main>
+<footer><div class="in">
+<a class="sig" href="https://nj-burrito.github.io/{'ar/' if lang == 'ar' else ''}"><span>{e(t['by'])} {e(t['name'])}</span></a><nj-signature></nj-signature>
+<p><a href="{REPO}">{e(t['src'])}</a><a href="https://nj-burrito.github.io/{'ar/' if lang == 'ar' else ''}#projects">{e(t['tools'])}</a><a href="https://nj-burrito.github.io/NJ-Font/">{e(t['font'])}</a></p>
+</div></footer>
+<script type="application/json" id="data">{data}</script>
+</body>
+</html>
+'''
+
+
+def main() -> int:
+    answers = gate_answers()
+    stale = []
+    for lang, out in (('en', SITE / 'index.html'), ('ar', SITE / 'ar/index.html')):
+        new = page(lang, answers)
+        if '--check' in sys.argv:
+            if not out.exists() or out.read_text(encoding='utf-8') != new:
+                stale.append(out.relative_to(ROOT).as_posix())
+        else:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(new, encoding='utf-8', newline='\n')
+    if stale:
+        print('FAIL out of date:', ', '.join(stale))
+        return 1
+    print('PASS site', 'is up to date' if '--check' in sys.argv else 'written', f'({len(answers)} gate answers)')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

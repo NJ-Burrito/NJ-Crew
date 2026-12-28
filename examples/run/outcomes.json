@@ -1,0 +1,5 @@
+[
+  {"id": "O-1", "desc": "save succeeds", "owner": "lane:lane-1"},
+  {"id": "O-2", "desc": "save refused by validation", "owner": "explorer:explore-1"},
+  {"id": "O-3", "desc": "save while offline", "owner": "waived", "reason": "no offline mode in this release"}
+]

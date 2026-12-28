@@ -1,0 +1,10 @@
+{
+  "type": "array",
+  "items": {
+    "type": "string"
+  },
+  "description": "items.json: every work item id; ids are never renamed",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nj-crew/items.schema.json",
+  "title": "items.json"
+}

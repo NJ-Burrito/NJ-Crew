@@ -1,0 +1,29 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "owner"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "desc": {
+        "type": "string"
+      },
+      "owner": {
+        "type": "string",
+        "pattern": "^(lane:.+|explorer:.+|waived)$"
+      },
+      "reason": {
+        "type": "string",
+        "description": "required when owner is waived"
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nj-crew/outcomes.schema.json",
+  "title": "outcomes.json"
+}

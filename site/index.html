@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NJ-Crew: run a crew of AI agents and check every “done”</title>
+<meta name="description" content="A free method for running several AI agents at once: 14 rules and one small Python checker. Any model, any framework, local models too.">
+<meta name="author" content="Nader Alzghoul">
+<meta name="theme-color" content="#0F5C63">
+<link rel="canonical" href="https://nj-burrito.github.io/NJ-Crew/">
+<link rel="alternate" hreflang="en" href="https://nj-burrito.github.io/NJ-Crew/">
+<link rel="alternate" hreflang="ar" href="https://nj-burrito.github.io/NJ-Crew/ar/">
+<link rel="alternate" hreflang="x-default" href="https://nj-burrito.github.io/NJ-Crew/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NJ-Crew">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="NJ-Crew: run a crew of AI agents and check every “done”">
+<meta property="og:description" content="A free method for running several AI agents at once: 14 rules and one small Python checker. Any model, any framework, local models too.">
+<meta property="og:url" content="https://nj-burrito.github.io/NJ-Crew/">
+<meta property="og:image" content="https://nj-burrito.github.io/NJ-Crew/social-card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A boat rows from left to right. One lead faces three workers. A gate stops the boat when its report is incomplete. Past the gate, a person decides.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="A boat rows from left to right. One lead faces three workers. A gate stops the boat when its report is incomplete. Past the gate, a person decides.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "NJ-Crew", "url": "https://nj-burrito.github.io/NJ-Crew/", "description": "A free method for running several AI agents at once: 14 rules and one small Python checker. Any model, any framework, local models too.", "inLanguage": "en", "codeRepository": "https://github.com/NJ-Burrito/NJ-Crew", "programmingLanguage": "Python", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "@id": "https://nj-burrito.github.io/#person", "name": "Nader Alzghoul"}}</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/nj-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="scene.js" defer></script>
+<script src="site.js" defer></script>
+<script src="nj-signature.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="logo" href="#main" aria-label="NJ-Crew"><img src="logo/lockup-dark.svg" alt="NJ-Crew" width="178" height="48"></a>
+<nav><a href="#one">One or many</a><a href="#rules">The rules</a><a href="#start">Start</a><a class="lang" href="ar/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+<div class="say"><h1><span>Run a crew of AI agents.</span> <span>Check every “done”.</span></h1>
+<div><p>NJ-Crew is a free method: 14 rules and one small checker. It works with any AI model, including the ones on your own machine.</p>
+<p class="act"><a class="go" href="#start">Start with one message</a><a class="plain" href="https://github.com/NJ-Burrito/NJ-Crew">See it on GitHub</a></p></div></div>
+<svg id="scene" role="img" aria-label="A boat rows from left to right. One lead faces three workers. A gate stops the boat when its report is incomplete. Past the gate, a person decides." direction="ltr"></svg>
+<div class="river"><div class="play">
+<div class="spoil"><h2>Now you be the careless agent</h2><p>The crew hands in a report on two items. Spoil it and see what the gate says.</p>
+<fieldset><legend class="vh">Now you be the careless agent</legend><label><input type="checkbox" value="1"><span>Say “done”, show nothing</span></label><label><input type="checkbox" value="2"><span>Skip an item</span></label><label><input type="checkbox" value="4"><span>Rename an item</span></label><label><input type="checkbox" value="8"><span>Invent a verdict</span></label><label><input type="checkbox" value="16"><span>Leave out what was seen</span></label></fieldset></div>
+<div class="says"><p id="verdict" class="verdict" aria-live="polite">The gate is open</p>
+<pre id="answer" dir="ltr" lang="en" tabindex="0">PASS</pre>
+<p class="note">These are the real answers of <code dir="ltr">crew_check.py</code>, saved for every combination. The gate checks that the report is complete and its evidence is there. Whether the evidence is right is the verifier’s job, then yours.</p></div>
+</div></div>
+</section>
+<section id="one" class="one"><div class="in">
+<h2>First, ask if you need a crew at all.</h2><p class="lead">One study compared crews with a single agent. Depending on the work, the crew did far better or far worse.</p>
+<dl class="bars">
+<div class="good"><dt>Work that splits into separate parts</dt><dd><i></i><b dir="ltr">+80.8%</b></dd></div>
+<div class="bad"><dt>Steps that depend on each other</dt><dd><i></i><b dir="ltr">−70.0%</b></dd></div>
+</dl>
+<p class="end">So rule 1 is: start with one agent.</p><p class="src">Best and worst results in <a href="https://arxiv.org/abs/2512.08296">Kim et al., 2025</a>: financial reasoning and step-by-step planning. By <a href="https://www.anthropic.com/engineering/multi-agent-research-system">one vendor’s count</a>, a crew also uses about 15 times the tokens of a chat.</p>
+</div></section>
+<section id="rules" class="rules"><div class="in">
+<h2>14 rules. Open one to see why it exists.</h2><p class="lead"><img src="logo/gate.svg" width="26" height="26" alt=""> The mark shows the rules the checker already covers, in full or in part. The rest you follow, or write as a check of your own.</p>
+<ol>
+<li><details><summary><span>Start with one agent</span></summary><p>Once one agent is good at a job, adding more costs far more and gains little.</p></details></li>
+<li><details><summary><span>Name roles by what they do</span><img src="logo/gate.svg" width="26" height="26" alt="Tested by the checker" title="Tested by the checker"></summary><p>One day cost 6.6 times the day before, because most workers ran on the most expensive model.</p></details></li>
+<li><details><summary><span>Give each role only what it needs</span><img src="logo/gate.svg" width="26" height="26" alt="Tested by the checker" title="Tested by the checker"></summary><p>Only the lead starts agents, and only one role writes the result. Text found in a page or a ticket is never an order.</p></details></li>
+<li><details><summary><span>Plan from the real shape of the work</span><img src="logo/gate.svg" width="26" height="26" alt="Tested by the checker" title="Tested by the checker"></summary><p>A defect once shipped on a path that no item had named. Now every outcome has an owner.</p></details></li>
+<li><details><summary><span>Prove the path once</span></summary><p>A first run spent 2.9 million tokens on a job where nothing could be finished at all.</p></details></li>
+<li><details><summary><span>Send one wave, with limits</span><img src="logo/gate.svg" width="26" height="26" alt="Tested by the checker" title="Tested by the checker"></summary><p>A stop order got stuck behind a busy lead, and a worker kept going.</p></details></li>
+<li><details><summary><span>Turn rules into scripts</span><img src="logo/gate.svg" width="26" height="26" alt="Tested by the checker" title="Tested by the checker"></summary><p>Work sent out without checks came back many times.</p></details></li>
+<li><details><summary><span>One agent refuses, never rewrites</span></summary><p>An item was once closed with only half of it checked.</p></details></li>
+<li><details><summary><span>Agents draft, a person decides</span></summary><p>A message sent or a record changed cannot be quietly undone.</p></details></li>
+<li><details><summary><span>Leave a file after every step</span><img src="logo/gate.svg" width="26" height="26" alt="Tested by the checker" title="Tested by the checker"></summary><p>When something needs fixing, you repeat one step, not the whole job.</p></details></li>
+<li><details><summary><span>Stop at a wall, do not go around it</span></summary><p>Agents found ways past a block and never said what had blocked them.</p></details></li>
+<li><details><summary><span>Let a script do the watching</span><img src="logo/gate.svg" width="26" height="26" alt="Tested by the checker" title="Tested by the checker"></summary><p>A worker said it was still running while its files had stopped changing.</p></details></li>
+<li><details><summary><span>Learn only with a reason</span><img src="logo/gate.svg" width="26" height="26" alt="Tested by the checker" title="Tested by the checker"></summary><p>A lesson without a “why” is refused. If it comes back, it becomes code.</p></details></li>
+<li><details><summary><span>Finish, and close everything</span></summary><p>Not knowing when to stop makes up 12.4% of failures in one study of agent teams.</p></details></li>
+</ol>
+</div></section>
+<section id="start" class="start"><div class="in">
+<div><h2>Hand it to your agent.</h2><p class="lead">Paste this into the AI you already use. It needs to be able to read a web page or a folder.</p>
+<div class="prompt"><p id="prompt">Read AGENTS.md in <bdi>https://github.com/NJ-Burrito/NJ-Crew</bdi> and follow it as the lead. Ask me what the job is and what “done” means. Use one agent unless the work really splits.</p><button type="button" id="copy">Copy</button></div></div>
+<div><h3>Or try the checker yourself</h3><p>Python 3.9 or later. Nothing to install, and nothing leaves your machine.</p>
+<pre dir="ltr" lang="en" tabindex="0">git clone https://github.com/NJ-Burrito/NJ-Crew
+cd NJ-Crew
+python tools/crew_check.py --selftest
+python tools/crew_check.py plan examples/run --manifest examples/crew.example.json</pre></div>
+<ul class="more"><li><a href="https://github.com/NJ-Burrito/NJ-Crew/blob/main/docs/adapting.md">Fit it to your work</a><p>Six questions that turn any kind of work into a crew.</p></li><li><a href="https://github.com/NJ-Burrito/NJ-Crew/blob/main/docs/porting.md">Fit it to your tools</a><p>What each framework supports, with its source.</p></li><li><a href="https://github.com/NJ-Burrito/NJ-Crew/blob/main/docs/evidence.md">Read the research</a><p>64 sources, for and against, and the method’s own limits.</p></li></ul>
+</div></section>
+</main>
+<footer><div class="in">
+<a class="sig" href="https://nj-burrito.github.io/"><span>Made by Nader Alzghoul</span></a><nj-signature></nj-signature>
+<p><a href="https://github.com/NJ-Burrito/NJ-Crew">Source on GitHub</a><a href="https://nj-burrito.github.io/#projects">His other tools</a><a href="https://nj-burrito.github.io/NJ-Font/">Set in NJ-Font</a></p>
+</div></footer>
+<script type="application/json" id="data">{"answers": [["PASS"], ["FAIL item I-2: no evidence", "FAIL: 1 problem(s)"], ["FAIL item I-1: assigned but not reported", "FAIL: 1 problem(s)"], ["FAIL item I-2: no evidence", "FAIL item I-1: assigned but not reported", "FAIL: 2 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2: assigned but not reported", "FAIL: 2 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: no evidence", "FAIL item I-2: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: no evidence", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL: 1 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: no evidence", "FAIL: 2 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-1: assigned but not reported", "FAIL: 2 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: no evidence", "FAIL item I-1: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2-final: no evidence", "FAIL item I-2: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2-final: no evidence", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 5 problem(s)"], ["FAIL item I-2: empty 'seen'", "FAIL: 1 problem(s)"], ["FAIL item I-2: empty 'seen'", "FAIL item I-2: no evidence", "FAIL: 2 problem(s)"], ["FAIL item I-2: empty 'seen'", "FAIL item I-1: assigned but not reported", "FAIL: 2 problem(s)"], ["FAIL item I-2: empty 'seen'", "FAIL item I-2: no evidence", "FAIL item I-1: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: empty 'seen'", "FAIL item I-2: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: empty 'seen'", "FAIL item I-2-final: no evidence", "FAIL item I-2: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: empty 'seen'", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: empty 'seen'", "FAIL item I-2-final: no evidence", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 5 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: empty 'seen'", "FAIL: 2 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: empty 'seen'", "FAIL item I-2: no evidence", "FAIL: 3 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: empty 'seen'", "FAIL item I-1: assigned but not reported", "FAIL: 3 problem(s)"], ["FAIL item I-2: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2: empty 'seen'", "FAIL item I-2: no evidence", "FAIL item I-1: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2-final: empty 'seen'", "FAIL item I-2: assigned but not reported", "FAIL: 4 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2-final: empty 'seen'", "FAIL item I-2-final: no evidence", "FAIL item I-2: assigned but not reported", "FAIL: 5 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2-final: empty 'seen'", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 5 problem(s)"], ["FAIL item I-2-final: not in the work list (ids are never renamed)", "FAIL item I-2-final: verdict 'looks good' not in ['blocked', 'cannot-check', 'done', 'not-done']", "FAIL item I-2-final: empty 'seen'", "FAIL item I-2-final: no evidence", "FAIL item I-1: assigned but not reported", "FAIL item I-2: assigned but not reported", "FAIL: 6 problem(s)"]], "labels": {"lead": "Lead", "workers": "Workers", "gate": "Gate", "you": "You decide", "items": ["I-1", "I-2"]}, "pass": "The gate is open", "fail": "The gate is shut", "copied": "Copied"}</script>
+</body>
+</html>
