@@ -3,6 +3,7 @@
   const svg = document.getElementById('scene');
   const scene = CrewScene(svg, data.labels);
   window.sceneAt = (n) => { cancelAnimationFrame(raf); timers.forEach(clearTimeout); const S = [{ x: .35, gate: 0, stroke: .1, pass: null, crates: ['ok', 'empty'] }, { x: 1, gate: 0, stroke: .3, pass: false, crates: ['ok', 'empty'] }, { x: 1.1, gate: 1, stroke: .5, pass: true, crates: ['ok', 'ok'] }, { x: 2, gate: 1, stroke: 0, pass: true, crates: ['ok', 'ok'] }][n]; scene.draw({ ...S, time: 1.3 + n }); };
+  window.sceneRaw = (s) => { cancelAnimationFrame(raf); timers.forEach(clearTimeout); scene.draw(s); };   // the README banner is captured frame by frame
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const boxes = [...document.querySelectorAll('.spoil input')];
   const verdict = document.getElementById('verdict'), answer = document.getElementById('answer');

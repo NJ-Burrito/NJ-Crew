@@ -1,4 +1,4 @@
-<p align="center"><a href="https://nj-burrito.github.io/NJ-Crew/"><img src="assets/banner.gif" alt="A boat rows from left to right: one lead faces three workers. A gate stops it because one item has no evidence. The evidence is added, the gate opens, and the boat reaches the person who decides." width="100%"></a></p>
+<p align="center"><a href="https://nj-burrito.github.io/NJ-Crew/"><img src="assets/banner.webp" alt="A canal lock at dusk. A lead in a yellow coat and three rowers bring two crates to a gate. The keeper frowns, because one crate carries no light. When both do, she smiles, the gate opens, and a person waits behind it to decide." width="100%"></a></p>
 
 <p align="center"><a href="https://nj-burrito.github.io/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/signature/nj-signature-dark.gif">

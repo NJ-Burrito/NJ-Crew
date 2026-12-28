@@ -1,4 +1,4 @@
-<p align="center"><a href="https://nj-burrito.github.io/NJ-Crew/ar/"><img src="assets/banner.gif" alt="قارب يجدّف من اليسار إلى اليمين: قائد واحد يواجه ثلاثة عاملين. توقفه البوابة لأن أحد البنود بلا دليل. يُضاف الدليل، فتُفتح البوابة ويصل القارب إلى الشخص الذي يقرر." width="100%"></a></p>
+<p align="center"><a href="https://nj-burrito.github.io/NJ-Crew/ar/"><img src="assets/banner.webp" alt="بوابة قناة عند الغروب. قائد بمعطف أصفر وثلاثة مجدّفين يحملون صندوقين إلى البوابة. تعبس الحارسة لأن أحد الصندوقين بلا ضوء. وحين يضيء الاثنان تبتسم وتفتح، وخلف البوابة شخص يقرر." width="100%"></a></p>
 
 <p align="center"><a href="https://nj-burrito.github.io/ar/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/signature/nj-signature-dark.gif">
